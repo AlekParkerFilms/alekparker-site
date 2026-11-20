@@ -23,7 +23,7 @@ ICON_CLOSE = '<svg class="i-close" width="22" height="22" viewBox="0 0 22 22" fi
 
 def vimeo_src(vid, background=False):
     vid, _, h = vid.partition("/")
-    q = ["dnt=1"]
+    q = ["dnt=1", "autopause=1"]
     if h:
         q.append("h=" + h)
     if background:
@@ -51,6 +51,7 @@ def page(title, body, current="", description=""):
     desc = description or site["description"]
     full_title = f"{title} — {site['site_name']}" if title else f"{site['site_name']} — Documentary, Branded & Commercial Films"
     robots = '<meta name="robots" content="noindex, nofollow">' if site.get("staging") else ""
+    vimeo_js = '<script src="https://player.vimeo.com/api/player.js" defer></script>' if "player.vimeo.com" in body else ""
     banner = '<div class="staging-banner">Private preview — not yet public</div>' if site.get("staging") else ""
     nav = []
     for href, label, key in [("/#work", "Work", "work"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
@@ -86,7 +87,7 @@ def page(title, body, current="", description=""):
 <span>© 2026 {e(site['site_name'])}</span>
 <span>Documentary · Branded · Commercial</span>
 </footer>
-<script src="/js/site.js" defer></script>
+{vimeo_js}<script src="/js/site.js" defer></script>
 </body>
 </html>
 """

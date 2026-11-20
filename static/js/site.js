@@ -15,3 +15,17 @@
     });
   });
 })();
+
+// Only one video plays at a time: when a Vimeo player starts, pause the others.
+window.addEventListener('load', function () {
+  if (!window.Vimeo) return;
+  var frames = Array.prototype.slice.call(document.querySelectorAll('iframe[src*="player.vimeo.com"]'))
+    .filter(function (f) { return f.src.indexOf('background=1') === -1; });
+  if (frames.length < 2) return;
+  var players = frames.map(function (f) { return new Vimeo.Player(f); });
+  players.forEach(function (p) {
+    p.on('play', function () {
+      players.forEach(function (other) { if (other !== p) other.pause().catch(function () {}); });
+    });
+  });
+});
