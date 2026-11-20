@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Build the Alek Parker Films site.
+
+Content lives in content/site.json and content/projects.json.
+Run:  python3 build.py   ->  writes the finished site to dist/
+To add new work: add an entry to content/projects.json (and its slug to
+"selected_work" in site.json if it should show on the homepage), then rebuild.
+"""
+import html, json, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "dist"
+site = json.loads((ROOT / "content/site.json").read_text())
+projects = json.loads((ROOT / "content/projects.json").read_text())
+P = {p["slug"]: p for p in projects}
+CATS = {c["slug"]: c for c in site["categories"]}
+e = lambda s: html.escape(s or "", quote=True)
+
+ICON_OPEN = '<svg class="i-open" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"/></svg>'
+ICON_CLOSE = '<svg class="i-close" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg>'
+
+
+def vimeo_src(vid, background=False):
+    vid, _, h = vid.partition("/")
+    q = ["dnt=1"]
+    if h:
+        q.append("h=" + h)
+    if background:
+        q.append("background=1")
+    else:
+        q += ["title=0", "byline=0", "portrait=0", "color=A9641E"]
+    return f"https://player.vimeo.com/video/{vid}?{'&amp;'.join(q)}"
+
+
+def frame(p=None, label="", embed=False, extra_class="", vimeo=None, background=False, title=""):
+    """A 16:9 media frame: player, still image, or labelled placeholder."""
+    cls = ("frame " + extra_class).strip()
+    vimeo = vimeo if vimeo is not None else (p or {}).get("vimeo", "")
+    title = title or (p or {}).get("title", "")
+    if embed and vimeo:
+        allow = "autoplay; fullscreen; picture-in-picture"
+        return (f'<div class="{cls}"><iframe src="{vimeo_src(vimeo, background)}" title="{e(title)}" '
+                f'allow="{allow}" allowfullscreen loading="lazy"></iframe></div>')
+    if p and p.get("still"):
+        return f'<div class="{cls}"><img src="/assets/stills/{e(p["still"])}" alt="{e(title)}" loading="lazy"></div>'
+    return f'<div class="{cls}"><span class="frame__label">[ {e(label or title)} ]</span></div>'
+
+
+def page(title, body, current="", description=""):
+    desc = description or site["description"]
+    full_title = f"{title} — {site['site_name']}" if title else f"{site['site_name']} — Documentary, Branded & Commercial Films"
+    robots = '<meta name="robots" content="noindex, nofollow">' if site.get("staging") else ""
+    banner = '<div class="staging-banner">Private preview — not yet public</div>' if site.get("staging") else ""
+    nav = []
+    for href, label, key in [("/#work", "Work", "work"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
+        cur = ' aria-current="page"' if key == current else ""
+        nav.append(f'<a href="{href}"{cur}>{label.upper()}</a>')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(desc)}">
+{robots}
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+{banner}
+<header class="site-header wrap">
+<a class="logo" href="/">{e(site['logo_text'])}</a>
+<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">{ICON_OPEN}{ICON_CLOSE}</button>
+<nav class="nav" aria-label="Main">{''.join(nav)}</nav>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-footer wrap">
+<span>© 2026 {e(site['site_name'])}</span>
+<span>Documentary · Branded · Commercial</span>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def tile(p, large=False):
+    return (f'<a class="tile" href="/work/{p["slug"]}/">{frame(p)}'
+            f'<span class="tile__t">{e(p["title"])}</span><span class="tile__m">{e(p["meta"])}</span></a>')
+
+
+def cta_band(text="Have a story worth telling?"):
+    return (f'<section class="wrap section" style="padding-bottom:120px"><div class="cta-band">'
+            f'<div class="cta-band__t">{e(text)}</div>'
+            f'<a class="btn btn--solid" href="/about/#contact">Let’s connect</a></div></section>')
+
+
+def contact_block():
+    return f"""<section id="contact" class="wrap section" style="padding-bottom:120px">
+<div class="contact">
+<div class="contact__text"><h2 class="h2">Have a story worth telling?</h2>
+<p>Brand docs, athlete and founder profiles, campaigns. Tell us what you're making and we'll come back with an approach and a budget range.</p></div>
+<div class="contact__actions">
+<a class="btn btn--solid" href="mailto:{e(site['email'])}">{e(site['email'])}</a>
+<a class="btn" href="{e(site['instagram'])}" rel="noopener">Instagram {e(site['instagram_handle'])}</a>
+<div class="contact__loc">{e(site['location'])}</div>
+</div></div></section>"""
+
+
+def build_home():
+    hw = site["how_we_work"]
+    hero_wide = frame(label="Hero reel — 30–60 sec loop, muted", embed=True, extra_class="frame--wide",
+                      vimeo=site.get("hero_vimeo_id", ""), background=True, title="Showreel")
+    hero_tall = frame(label="Hero reel — vertical crop", embed=True, extra_class="frame--vertical",
+                      vimeo=site.get("hero_vimeo_id_vertical") or site.get("hero_vimeo_id", ""), background=True, title="Showreel")
+    steps = "".join(f'<li><span class="steps__n">{i:02d}</span><div><div class="steps__t">{e(s["title"])}</div>'
+                    f'<div class="steps__b">{e(s["body"])}</div></div></li>' for i, s in enumerate(hw["steps"], 1))
+    cards = "".join(f'<a class="card" href="/{c["slug"]}/"><span class="card__t">{e(c["title"])}</span>'
+                    f'<span class="card__b">{e(c["card"])}</span><span class="card__cta">View work →</span></a>'
+                    for c in site["categories"])
+    feats = []
+    for i, slug in enumerate(site["featured"]):
+        p = P[slug]
+        link = "View the series →" if p.get("episodes") else "Watch the film →"
+        feats.append(f'<div class="feature{" feature--flip" if i % 2 else ""}">'
+                     f'<a class="feature__media" href="/work/{slug}/">{frame(p)}</a>'
+                     f'<div class="feature__text"><h2 class="h2">{e(p["title"])}</h2><div class="meta">{e(p["meta"])}</div>'
+                     f'<p>{e(p.get("summary", ""))}</p><a class="textlink" href="/work/{slug}/">{link}</a></div></div>')
+    work = "".join(tile(P[s]) for s in site["selected_work"])
+    clients = "".join(f"<li>{e(c)}</li>" for c in site["clients"])
+    body = f"""<section class="hero wrap">
+{hero_wide}{hero_tall}
+<div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
+<div class="btn-row"><a class="btn btn--solid" href="/about/#contact">Let’s connect</a><a class="btn" href="/work/lost-tapes/">Watch Lost Tapes</a></div></div>
+</section>
+<section class="wrap section"><div class="split">
+<div class="split__a"><p class="eyebrow">How we work</p><h2 class="h2">{e(hw['title'])}</h2><p class="lede" style="font-size:17px;line-height:1.6;margin-top:20px">{e(hw['body'])}</p></div>
+<ol class="steps split__b">{steps}</ol></div></section>
+<section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
+<section id="work" class="wrap section"><p class="eyebrow">Featured documentary</p>{''.join(feats)}</section>
+<section class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div></section>
+<section class="wrap section"><p class="eyebrow">Clients</p><ul class="clients">{clients}</ul></section>
+{contact_block()}"""
+    write("index.html", page("", body, current="work"))
+
+
+def build_category(c):
+    films = [p for p in projects if c["slug"] in p.get("categories", [])]
+    grid = "".join(tile(p) for p in films)
+    others = "".join(f'<a href="/{o["slug"]}/">{e(o["title"])} <span aria-hidden="true">→</span></a>'
+                     for o in site["categories"] if o["slug"] != c["slug"])
+    body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
+<p class="eyebrow">What we make</p><h1 class="h1">{e(c['title'])}</h1><p class="lede">{e(c['intro'])}</p></section>
+<section class="wrap" style="padding-top:72px"><div class="grid grid--large">{grid}</div></section>
+<section class="wrap section"><p class="eyebrow">More of what we make</p><div class="more">{others}</div></section>
+{cta_band()}"""
+    write(f"{c['slug']}/index.html", page(c["title"], body, description=c["intro"]))
+
+
+def build_project(p):
+    cats = [CATS[s] for s in p.get("categories", []) if s in CATS]
+    back = f'<a class="back" href="/{cats[0]["slug"]}/">← {e(cats[0]["title"])}</a>' if cats else '<a class="back" href="/">← Home</a>'
+    if p.get("youtube_playlist"):
+        player = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={e(p["youtube_playlist"])}" '
+                  f'title="{e(p["title"])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+                  f'<a class="textlink" style="margin-top:16px" href="https://www.youtube.com/playlist?list={e(p["youtube_playlist"])}" rel="noopener">Watch all {len(p.get("episodes", []))} episodes on the WSL YouTube channel →</a>')
+    elif p.get("vimeo_parts"):
+        stills = p.get("still_parts") or []
+        cells = []
+        for i, v in enumerate(p["vimeo_parts"], 1):
+            part = dict(p, still=stills[i - 1] if i <= len(stills) else "")
+            cells.append(f'<div>{frame(part, embed=True, vimeo=v, label="Part " + str(i), title=p["title"] + " — Part " + str(i))}'
+                         f'<div class="meta">Part {i}</div></div>')
+        player = '<div class="parts">' + "".join(cells) + "</div>"
+    else:
+        player = frame(p, embed=True, label="Vimeo embed")
+    text = ""
+    if p.get("lede"):
+        text += f'<p class="big">{e(p["lede"])}</p>'
+    for para in p.get("body", []) or ([p["summary"]] if p.get("summary") else []):
+        text += f"<p>{e(para)}</p>"
+    credits = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in p.get("credits", []))
+    details = ""
+    if text or credits:
+        details = (f'<section class="wrap"><div class="project-body"><div class="project-body__text">{text}</div>'
+                   f'{"<dl class=credits>" + credits + "</dl>" if credits else ""}</div></section>')
+    eps = ""
+    if p.get("episodes"):
+        items = "".join(f'<li><span class="n">{i:02d}</span><span class="t">{e(t)}</span></li>' for i, t in enumerate(p["episodes"], 1))
+        eps = f'<section class="wrap section"><p class="eyebrow">Episodes</p><ol class="episodes">{items}</ol></section>'
+    body = f"""<section class="wrap page-head">{back}
+<h1 class="h1" style="margin-top:16px">{e(p['title'])}</h1><div class="meta" style="margin-top:16px;color:var(--accent)">{e(p['meta'])}</div>
+<div style="margin-top:40px">{player}</div></section>
+{details}{eps}
+{cta_band("Want a film like this for your brand?")}"""
+    write(f"work/{p['slug']}/index.html", page(p["title"], body, description=p.get("summary", "")))
+
+
+def build_about():
+    a = site["about"]
+    paras = "".join(f"<p>{e(x)}</p>" for x in a["paragraphs"])
+    portrait = (f'<div class="frame"><img src="/assets/{e(a["portrait"])}" alt="Alek Parker"></div>' if a.get("portrait")
+                else '<div class="frame"><span class="frame__label">[ Portrait — on set or in the water ]</span></div>')
+    credits = "".join(f'<div><span class="y">{e(c["year"])}</span><span class="t">{e(c["title"])}</span><span class="r">{e(c["role"])}</span></div>'
+                      for c in a["credits"])
+    if site.get("form_endpoint"):
+        form_open = f'<form class="form" action="{e(site["form_endpoint"])}" method="POST">'
+    else:
+        form_open = f'<form class="form" action="mailto:{e(site["email"])}" method="post" enctype="text/plain">'
+    body = f"""<section class="wrap about-top">
+<div class="about-top__img">{portrait}</div>
+<div class="about-top__text"><p class="eyebrow">About</p><h1 class="h1">{e(a['headline'])}</h1><div class="prose">{paras}</div></div>
+</section>
+<section class="wrap section"><p class="eyebrow">Selected credits</p><div class="credit-list">{credits}</div></section>
+<section id="contact" class="wrap section" style="padding-bottom:120px"><div class="about-contact">
+<div class="about-contact__text"><h2 class="h2">Let's make something.</h2>
+<p>Share a little about the project and we'll reply within two business days with questions, an approach and a budget range.</p>
+<a href="mailto:{e(site['email'])}">{e(site['email'])}</a><a href="{e(site['instagram'])}" rel="noopener">Instagram {e(site['instagram_handle'])}</a></div>
+{form_open}
+<div class="form__row"><label>Name<input type="text" name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div>
+<div class="form__row"><label>Company / brand<input type="text" name="company" autocomplete="organization"></label><label>Budget range (optional)<input type="text" name="budget"></label></div>
+<label>Tell us about the project<textarea name="message" rows="5" required></textarea></label>
+<button class="btn btn--solid" type="submit">Send inquiry</button>
+</form></div></section>"""
+    write("about/index.html", page("About", body, current="about", description=a["paragraphs"][0]))
+
+
+def write(rel, text):
+    path = OUT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT)
+    robots = "User-agent: *\nDisallow: /\n" if site.get("staging") else "User-agent: *\nAllow: /\n"
+    (OUT / "robots.txt").write_text(robots)
+    build_home()
+    build_about()
+    for c in site["categories"]:
+        build_category(c)
+    for p in projects:
+        build_project(p)
+    missing = [s for s in site["selected_work"] + site["featured"] if s not in P]
+    if missing:
+        raise SystemExit(f"Unknown project slugs in site.json: {missing}")
+    print(f"Built {sum(1 for _ in OUT.rglob('*.html'))} pages into {OUT}")
+
+
+if __name__ == "__main__":
+    main()
