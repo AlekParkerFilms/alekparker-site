@@ -192,6 +192,11 @@ def build_project(p):
     if text or credits:
         details = (f'<section class="wrap"><div class="project-body"><div class="project-body__text">{text}</div>'
                    f'{"<dl class=credits>" + credits + "</dl>" if credits else ""}</div></section>')
+    trailers = ""
+    if p.get("trailers"):
+        cells = "".join(f'<div>{frame(p, embed=True, vimeo=tr["vimeo"], label=tr["title"], title=p["title"] + " — " + tr["title"])}'
+                        f'<div class="meta">{e(tr["title"])}</div></div>' for tr in p["trailers"])
+        trailers = f'<section class="wrap section"><p class="eyebrow">Trailers</p><div class="parts">{cells}</div></section>'
     eps = ""
     if p.get("episodes"):
         items = "".join(f'<li><span class="n">{i:02d}</span><span class="t">{e(t)}</span></li>' for i, t in enumerate(p["episodes"], 1))
@@ -199,7 +204,7 @@ def build_project(p):
     body = f"""<section class="wrap page-head">{back}
 <h1 class="h1" style="margin-top:16px">{e(p['title'])}</h1><div class="meta" style="margin-top:16px;color:var(--accent)">{e(p['meta'])}</div>
 <div style="margin-top:40px">{player}</div></section>
-{details}{eps}
+{details}{trailers}{eps}
 {cta_band("Want a film like this for your brand?")}"""
     write(f"work/{p['slug']}/index.html", page(p["title"], body, description=p.get("summary", "")))
 

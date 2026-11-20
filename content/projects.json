@@ -72,13 +72,23 @@
     ],
     "vimeo": "",
     "vimeo_parts": [
-      "",
-      ""
+      "215697214",
+      "231112411"
     ],
     "still": "continuance-part-1.jpg",
     "still_parts": [
       "continuance-part-1.jpg",
       "continuance-part-2.jpg"
+    ],
+    "trailers": [
+      {
+        "title": "Part 1 trailer",
+        "vimeo": "216091255"
+      },
+      {
+        "title": "Part 2 trailer",
+        "vimeo": "230997822"
+      }
     ]
   },
   {
