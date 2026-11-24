@@ -181,8 +181,9 @@ def build_project(p):
         cells = []
         for i, v in enumerate(p["vimeo_parts"], 1):
             part = dict(p, still=stills[i - 1] if i <= len(stills) else "")
-            cells.append(f'<div>{frame(part, embed=True, vimeo=v, label="Part " + str(i), title=p["title"] + " — Part " + str(i))}'
-                         f'<div class="meta">Part {i}</div></div>')
+            lab = (p.get("part_labels") or [])[i - 1] if i <= len(p.get("part_labels") or []) else f"Part {i}"
+            cells.append(f'<div>{frame(part, embed=True, vimeo=v, label=lab, title=p["title"] + " — " + lab)}'
+                         f'<div class="meta">{e(lab)}</div></div>')
         player = '<div class="parts">' + "".join(cells) + "</div>"
     else:
         player = frame(p, embed=True, label="Vimeo embed")
