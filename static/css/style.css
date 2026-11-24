@@ -146,9 +146,9 @@ p{margin:0}
 
 /* About */
 .about-top{display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;padding-top:64px}
-.about-top__img{flex:1 1 400px;min-width:0}
-.about-top__img .frame{aspect-ratio:4/5}
-.about-top__text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about-top__img{flex:1 1 100%;min-width:0}
+.about-top__img .frame{aspect-ratio:3/2}
+.about-top__text{flex:1 1 100%;max-width:820px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .about-top__text .eyebrow{margin:0}
 .credit-list{border-bottom:1px solid var(--line)}
 .credit-list>div{display:flex;flex-wrap:wrap;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
