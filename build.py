@@ -169,7 +169,10 @@ def build_category(c):
 def build_project(p):
     cats = [CATS[s] for s in p.get("categories", []) if s in CATS]
     back = f'<a class="back" href="/{cats[0]["slug"]}/">← {e(cats[0]["title"])}</a>' if cats else '<a class="back" href="/">← Home</a>'
-    if p.get("youtube_playlist"):
+    if p.get("youtube_playlist") and p.get("vimeo"):
+        player = (frame(p, embed=True, label="Trailer", title=p["title"] + " — Trailer") +
+                  f'<a class="textlink" style="margin-top:16px" href="https://www.youtube.com/playlist?list={e(p["youtube_playlist"])}" rel="noopener">Watch all {len(p.get("episodes", []))} episodes on the WSL YouTube channel →</a>')
+    elif p.get("youtube_playlist"):
         player = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={e(p["youtube_playlist"])}" '
                   f'title="{e(p["title"])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
                   f'<a class="textlink" style="margin-top:16px" href="https://www.youtube.com/playlist?list={e(p["youtube_playlist"])}" rel="noopener">Watch all {len(p.get("episodes", []))} episodes on the WSL YouTube channel →</a>')
