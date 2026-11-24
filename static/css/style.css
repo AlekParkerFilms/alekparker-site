@@ -1,6 +1,4 @@
 /* Alek Parker Films — site styles */
-@font-face{font-family:'TG Condensed';font-weight:400 500;font-display:swap;src:local('TradeGothicLTStd-Cn18'),local('Trade Gothic LT Std Condensed No. 18'),local('Trade Gothic LT Std Cn')}
-@font-face{font-family:'TG Condensed';font-weight:600 900;font-display:swap;src:local('TradeGothicLTStd-BdCn20'),local('Trade Gothic LT Std Bold Condensed No. 20'),local('Trade Gothic LT Std Bd Cn')}
 
 :root{
   --bg:#F3EFE6;
@@ -13,7 +11,7 @@
   --field-line:#C4BCAB;
   --accent:#A9641E;
   --on-accent:#FBF9F4;
-  --font:'TG Condensed','Barlow Condensed',system-ui,sans-serif;
+  --font:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
   --max:1360px;
   --gutter:32px;
 }
