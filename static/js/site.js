@@ -29,3 +29,21 @@ window.addEventListener('load', function () {
     });
   });
 });
+
+// Lost Tapes episodes: clicking an episode loads it into the main player at the top of the page.
+(function () {
+  var player = document.getElementById('main-player');
+  var eps = document.querySelectorAll('.ep[data-yt]');
+  if (!player || !eps.length) return;
+  eps.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('data-yt');
+      if (!id) return;
+      ev.preventDefault();
+      player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' +
+        a.querySelector('.tile__t').textContent.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      eps.forEach(function (o) { o.classList.toggle('is-playing', o === a); });
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();

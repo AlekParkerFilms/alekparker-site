@@ -42,17 +42,50 @@
     "vimeo": "1249797167",
     "youtube_playlist": "PLQ3-3sUOFLfGnGk0Z-_Ef4k-JaJk6Twpe",
     "episodes": [
-      "A New Year",
-      "The Storm",
-      "The Dream Tour",
-      "Out of the Box",
-      "Pure Passion",
-      "Seize the Bay",
-      "End of the Road",
-      "Golden Opportunity",
-      "The Perfect Wave",
-      "The Old World",
-      "Curtain Call"
+      {
+        "title": "A New Year",
+        "youtube": "mfdM0mcnThQ"
+      },
+      {
+        "title": "The Storm",
+        "youtube": "tbCU1SZnuW4"
+      },
+      {
+        "title": "The Dream Tour",
+        "youtube": "me0gkp472YE"
+      },
+      {
+        "title": "Out of the Box",
+        "youtube": "E64q_iuQdQU"
+      },
+      {
+        "title": "Pure Passion",
+        "youtube": "nhTjWAz5CLg"
+      },
+      {
+        "title": "Seize the Bay",
+        "youtube": "o60vzD2wZP0"
+      },
+      {
+        "title": "End of the Road",
+        "youtube": "Nh47-Uv4cjs"
+      },
+      {
+        "title": "Golden Opportunity",
+        "youtube": "yyJZZ7a-I0U"
+      },
+      {
+        "title": "The Perfect Wave",
+        "youtube": "erF85I2yVWg"
+      },
+      {
+        "title": "The Old World",
+        "youtube": "odGi5-VRUSc"
+      },
+      {
+        "title": "Curtain Call",
+        "youtube": "hkwAeiBHgfY"
+      }
     ],
     "still": "lost-tapes.jpg"
   },

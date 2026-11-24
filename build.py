@@ -170,7 +170,7 @@ def build_project(p):
     cats = [CATS[s] for s in p.get("categories", []) if s in CATS]
     back = f'<a class="back" href="/{cats[0]["slug"]}/">← {e(cats[0]["title"])}</a>' if cats else '<a class="back" href="/">← Home</a>'
     if p.get("youtube_playlist") and p.get("vimeo"):
-        player = (frame(p, embed=True, label="Trailer", title=p["title"] + " — Trailer") +
+        player = (frame(p, embed=True, label="Trailer", title=p["title"] + " — Trailer").replace('<div class="frame"', '<div class="frame" id="main-player"', 1) +
                   f'<a class="textlink" style="margin-top:16px" href="https://www.youtube.com/playlist?list={e(p["youtube_playlist"])}" rel="noopener">Watch all {len(p.get("episodes", []))} episodes on the World Surf League YouTube channel →</a>')
     elif p.get("youtube_playlist"):
         player = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={e(p["youtube_playlist"])}" '
@@ -203,8 +203,22 @@ def build_project(p):
         trailers = f'<section class="wrap section"><p class="eyebrow">Trailers</p><div class="parts">{cells}</div></section>'
     eps = ""
     if p.get("episodes"):
-        items = "".join(f'<li><span class="n">{i:02d}</span><span class="t">{e(t)}</span></li>' for i, t in enumerate(p["episodes"], 1))
-        eps = f'<section class="wrap section"><p class="eyebrow">Episodes</p><ol class="episodes">{items}</ol></section>'
+        cards = []
+        for i, ep in enumerate(p["episodes"], 1):
+            ep = ep if isinstance(ep, dict) else {"title": ep, "youtube": ""}
+            yid = ep.get("youtube", "")
+            if yid:
+                img = (f'<div class="frame"><img src="https://i.ytimg.com/vi/{e(yid)}/maxresdefault.jpg" '
+                       f'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{e(yid)}/hqdefault.jpg\'" alt="" loading="lazy">'
+                       f'<span class="ep-play" aria-hidden="true"></span></div>')
+                href = f"https://www.youtube.com/watch?v={e(yid)}"
+            else:
+                img, href = '<div class="frame"><span class="frame__label">[ Episode still ]</span></div>', "#"
+            cards.append(f'<a class="tile ep" href="{href}" data-yt="{e(yid)}" rel="noopener">{img}'
+                         f'<span class="tile__m">Episode {i:02d}</span><span class="tile__t">{e(ep["title"])}</span></a>')
+        eps = (f'<section class="wrap section"><p class="eyebrow">Episodes</p>'
+               f'<p class="muted" style="margin:-12px 0 24px;font-size:15px">Select an episode to play it above.</p>'
+               f'<div class="grid">{"".join(cards)}</div></section>')
     body = f"""<section class="wrap page-head">{back}
 <h1 class="h1" style="margin-top:16px">{e(p['title'])}</h1><div class="meta" style="margin-top:16px;color:var(--accent)">{e(p['meta'])}</div>
 <div style="margin-top:40px">{player}</div></section>
