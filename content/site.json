@@ -15,25 +15,95 @@
     "title": "One point of contact. Concept to delivery.",
     "body": "From the first conversation to final delivery, you work directly with Alek. Behind him, the production scales to the project, from a nimble documentary unit to a full crew for campaign shoots. Creative, production and post run under one roof, so the vision you sign off on is the one that gets delivered.",
     "steps": [
-      {"title": "Concept", "body": "Story development, treatment and a production plan built around your budget."},
-      {"title": "Production", "body": "Directed by Alek, with a crew and camera package scaled to the job."},
-      {"title": "Post", "body": "Edit, color, sound design and mix, all handled in-house."},
-      {"title": "Delivery", "body": "Final masters plus cut-downs and vertical versions for social."}
+      {
+        "title": "Concept",
+        "body": "Story development, treatment and a production plan built around your budget."
+      },
+      {
+        "title": "Production",
+        "body": "Directed by Alek, with a crew and camera package scaled to the job."
+      },
+      {
+        "title": "Post",
+        "body": "Edit, color, sound design and mix, all handled in-house."
+      },
+      {
+        "title": "Delivery",
+        "body": "Final masters plus cut-downs and vertical versions for social."
+      }
     ]
   },
   "categories": [
-    {"slug": "documentary-series", "title": "Documentary & Series", "card": "Character-driven films and episodic series about people worth following.",
-     "intro": "Character-driven films and episodic series about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last."},
-    {"slug": "branded-documentary", "title": "Branded Documentary", "card": "Founder, athlete and maker stories that make people care about a brand.",
-     "intro": "Founder, athlete and maker stories that make audiences care about a brand. Real people with real stakes, with the brand woven into the story instead of bolted onto the end of it."},
-    {"slug": "commercial-fashion", "title": "Commercial & Fashion", "card": "Campaign films and product spots with a real, unforced look.",
-     "intro": "Campaign films, product spots and social content for fashion and lifestyle brands. Elevated, cinematic images that still feel real, built to hold attention in a feed and on a big screen."},
-    {"slug": "jewelry-beauty", "title": "Jewelry & Beauty", "card": "Close, tactile detail work, lit and graded to make product feel precious.",
-     "intro": "Close, tactile detail work, lit and graded to make product feel precious, and campaigns built around the people who wear it."}
+    {
+      "slug": "documentary-series",
+      "title": "Documentary & Series",
+      "card": "Character-driven films and episodic series about people worth following.",
+      "intro": "Character-driven films and episodic series about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last."
+    },
+    {
+      "slug": "branded-documentary",
+      "title": "Branded Documentary",
+      "card": "Founder, athlete and maker stories that make people care about a brand.",
+      "intro": "Founder, athlete and maker stories that make audiences care about a brand. Real people with real stakes, with the brand woven into the story instead of bolted onto the end of it."
+    },
+    {
+      "slug": "commercial-fashion",
+      "title": "Commercial & Fashion",
+      "card": "Campaign films and product spots with a real, unforced look.",
+      "intro": "Campaign films, product spots and social content for fashion and lifestyle brands. Elevated, cinematic images that still feel real, built to hold attention in a feed and on a big screen."
+    },
+    {
+      "slug": "jewelry-beauty",
+      "title": "Jewelry & Beauty",
+      "card": "Close, tactile detail work, lit and graded to make product feel precious.",
+      "intro": "Close, tactile detail work, lit and graded to make product feel precious, and campaigns built around the people who wear it."
+    }
   ],
-  "featured": ["lost-tapes", "continuance"],
-  "selected_work": ["kiki-de-montparnasse", "jimmy-choo", "gerry-lopez", "outerknown", "jacquie-aiche", "four-sigmatic", "awe-inspired-marsha-p-johnson", "monday-swimwear", "hill-city"],
-  "clients": ["World Surf League", "Vogue", "VICE", "Jimmy Choo", "Kiki de Montparnasse", "Outerknown", "Hurley", "Condé Nast Traveler", "Roxy", "Volcom", "Teva", "Outdoor Voices", "Manduka", "Jacquie Aiche", "Nick Fouquet", "Mr. Leight", "Purist", "Jolie", "Path", "JLab", "Save Khaki United", "Four Sigmatic", "Firewire Surfboards", "KS Wave Company", "DaKine", "Box To Box", "Gjelina Restaurant Group", "Arey"],
+  "featured": [
+    "lost-tapes",
+    "continuance"
+  ],
+  "selected_work": [
+    "kiki-de-montparnasse",
+    "jimmy-choo",
+    "gerry-lopez",
+    "outerknown",
+    "jacquie-aiche",
+    "four-sigmatic",
+    "awe-inspired-marsha-p-johnson",
+    "monday-swimwear",
+    "hill-city"
+  ],
+  "clients": [
+    "World Surf League",
+    "Vogue",
+    "VICE",
+    "Jimmy Choo",
+    "Kiki de Montparnasse",
+    "Outerknown",
+    "Hurley",
+    "Condé Nast Traveler",
+    "Roxy",
+    "Volcom",
+    "Teva",
+    "Outdoor Voices",
+    "Manduka",
+    "Jacquie Aiche",
+    "Nick Fouquet",
+    "Mr. Leight",
+    "Purist",
+    "Jolie",
+    "Path",
+    "JLab",
+    "Save Khaki United",
+    "Four Sigmatic",
+    "Firewire Surfboards",
+    "KS Wave Company",
+    "DaKine",
+    "Box To Box",
+    "Gjelina Restaurant Group",
+    "Arey"
+  ],
   "about": {
     "headline": "Character-driven stories, told through a cinematographer's eye.",
     "paragraphs": [
@@ -43,10 +113,18 @@
       "Today the company creates projects for clients including the World Surf League, Outerknown, Jimmy Choo, Kiki de Montparnasse, Vice, Mr. Leight, Hurley, Purist, Jacquie Aiche, Manduka, Jolie, Path, Vogue, Save Khaki United, JLab and Nick Fouquet, among others.",
       "Alek's signature work, the Kelly Slater documentaries Continuance and the 11-part Lost Tapes, shows what he does best: rare access, a story with real stakes, and images worth watching twice. Clients work directly with Alek from concept to delivery, with crew and post scaled to each project."
     ],
-    "portrait": "",
+    "portrait": "portrait.jpg",
     "credits": [
-      {"year": "2022", "title": "Kelly Slater: Lost Tapes (11 episodes)", "role": "Produced and directed · World Surf League"},
-      {"year": "2017", "title": "Kelly Slater: Continuance (Parts I & II)", "role": "Produced and directed"}
+      {
+        "year": "2022",
+        "title": "Kelly Slater: Lost Tapes (11 episodes)",
+        "role": "Produced and directed · World Surf League"
+      },
+      {
+        "year": "2017",
+        "title": "Kelly Slater: Continuance (Parts I & II)",
+        "role": "Produced and directed"
+      }
     ]
   }
 }
