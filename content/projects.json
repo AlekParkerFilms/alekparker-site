@@ -194,13 +194,27 @@
   },
   {
     "slug": "jimmy-choo",
-    "title": "Jimmy Choo Autumn 2022 — Behind the Scenes ft. Kendall Jenner",
-    "meta": "DP · 2022",
+    "title": "Jimmy Choo Autumn 2022 — Behind the Scenes with Kendall Jenner",
+    "meta": "Behind the scenes · DP · 2022",
     "categories": [
       "commercial-fashion"
     ],
     "vimeo": "",
-    "still": ""
+    "still": "jimmy-choo.jpg",
+    "credits": [
+      [
+        "Client",
+        "Jimmy Choo"
+      ],
+      [
+        "Director of Photography",
+        "Alek Parker"
+      ],
+      [
+        "Released",
+        "2022"
+      ]
+    ]
   },
   {
     "slug": "outerknown-better-choice",
