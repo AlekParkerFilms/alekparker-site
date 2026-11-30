@@ -33,6 +33,37 @@ def vimeo_src(vid, background=False):
     return f"https://player.vimeo.com/video/{vid}?{'&amp;'.join(q)}"
 
 
+THUMBS_FILE = ROOT / "content/vimeo_thumbs.json"
+_thumbs = json.loads(THUMBS_FILE.read_text()) if THUMBS_FILE.exists() else {}
+_thumb_misses = set()
+
+
+def vimeo_thumb(vid):
+    """Vimeo's own poster image for a video (used when a project has no still of its own).
+    Looked up once through Vimeo's public oEmbed API and remembered in content/vimeo_thumbs.json."""
+    vid = vid.split("/")[0]
+    if vid in _thumbs:
+        return _thumbs[vid]
+    if vid in _thumb_misses:
+        return ""
+    try:
+        import urllib.request
+        url = f"https://vimeo.com/api/oembed.json?url=https%3A//vimeo.com/{vid}&width=1920"
+        with urllib.request.urlopen(url, timeout=8) as r:
+            data = json.loads(r.read().decode())
+        thumb = data.get("thumbnail_url", "")
+        if thumb:
+            thumb = thumb.split("?")[0]
+            import re as _re
+            thumb = _re.sub(r"_\d+x\d+$", "_1920x1080", thumb)
+            _thumbs[vid] = thumb
+            THUMBS_FILE.write_text(json.dumps(_thumbs, indent=2) + "\n")
+        return thumb
+    except Exception:
+        _thumb_misses.add(vid)
+        return ""
+
+
 def frame(p=None, label="", embed=False, extra_class="", vimeo=None, background=False, title=""):
     """A 16:9 media frame: player, still image, or labelled placeholder."""
     cls = ("frame " + extra_class).strip()
@@ -44,6 +75,9 @@ def frame(p=None, label="", embed=False, extra_class="", vimeo=None, background=
                 f'allow="{allow}" allowfullscreen loading="lazy"></iframe></div>')
     if p and p.get("still"):
         return f'<div class="{cls}"><img src="/assets/stills/{e(p["still"])}" alt="{e(title)}" loading="lazy"></div>'
+    thumb = vimeo_thumb(vimeo) if vimeo else ""
+    if thumb:
+        return f'<div class="{cls}"><img src="{e(thumb)}" alt="{e(title)}" loading="lazy"></div>'
     return f'<div class="{cls}"><span class="frame__label">[ {e(label or title)} ]</span></div>'
 
 
