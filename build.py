@@ -88,7 +88,7 @@ def page(title, body, current="", description=""):
     vimeo_js = '<script src="https://player.vimeo.com/api/player.js" defer></script>' if "player.vimeo.com" in body else ""
     banner = '<div class="staging-banner">Private preview — not yet public</div>' if site.get("staging") else ""
     nav = []
-    for href, label, key in [("/#work", "Work", "work"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
+    for href, label, key in [("/work/", "Work", "work"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
         cur = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{href}"{cur}>{label.upper()}</a>')
     return f"""<!doctype html>
@@ -181,7 +181,8 @@ def build_home():
 <ol class="steps split__b">{steps}</ol></div></section>
 <section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
 <section id="work" class="wrap section"><p class="eyebrow">Featured documentary</p>{''.join(feats)}</section>
-<section class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div></section>
+<section class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div>
+<div class="all-work"><a class="btn" href="/work/">All work</a></div></section>
 <section class="wrap section"><p class="eyebrow">Clients</p><ul class="clients">{clients}</ul></section>
 {contact_block()}"""
     write("index.html", page("", body, current="work"))
@@ -262,6 +263,21 @@ def build_project(p):
     write(f"work/{p['slug']}/index.html", page(p["title"], body, description=p.get("summary", "")))
 
 
+def build_all_work():
+    order = []
+    for s in site["featured"] + site["selected_work"] + [p["slug"] for p in projects]:
+        if s in P and s not in order:
+            order.append(s)
+    grid = "".join(tile(P[s]) for s in order)
+    chips = "".join(f'<a class="chip" href="/{c["slug"]}/">{e(c["title"])}</a>' for c in site["categories"])
+    body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
+<p class="eyebrow">Work</p><h1 class="h1">All work</h1>
+<nav class="chips" aria-label="Browse by category">{chips}</nav></section>
+<section class="wrap" style="padding-top:56px"><div class="grid">{grid}</div></section>
+{cta_band()}"""
+    write("work/index.html", page("All work", body, current="work", description="Documentary, branded and commercial films by Alek Parker Films."))
+
+
 def build_about():
     a = site["about"]
     paras = "".join(f"<p>{e(x)}</p>" for x in a["paragraphs"])
@@ -305,6 +321,7 @@ def main():
     (OUT / "robots.txt").write_text(robots)
     build_home()
     build_about()
+    build_all_work()
     for c in site["categories"]:
         build_category(c)
     for p in projects:

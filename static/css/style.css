@@ -112,6 +112,12 @@ p{margin:0}
 .ep.is-playing .tile__t{color:var(--accent)}
 .ep.is-playing .frame::after{border-color:var(--accent)}
 
+.all-work{display:flex;justify-content:center;margin-top:48px}
+.all-work .btn{min-width:220px;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.chip:hover{border-color:var(--ink)}
+
 /* Clients */
 .clients{display:flex;flex-wrap:wrap;gap:18px 40px;font-weight:500;font-size:22px;color:var(--ink-2);list-style:none;margin:0;padding:0}
 
@@ -200,6 +206,7 @@ p{margin:0}
   .hero__desc{font-size:19px;flex-basis:100%}
   .btn-row{flex-direction:column;width:100%}
   .btn-row .btn{width:100%;min-height:52px}
+  .all-work .btn{width:100%}
   .feature{gap:20px}
   .feature+.feature{margin-top:56px}
   .feature--flip .feature__media{order:0}
