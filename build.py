@@ -229,6 +229,8 @@ def build_project(p):
         text += f'<p class="big">{e(p["lede"])}</p>'
     for para in p.get("body", []) or ([p["summary"]] if p.get("summary") else []):
         text += f"<p>{e(para)}</p>"
+    if p.get("related"):
+        text += f'<a class="textlink" style="align-self:flex-start" href="{e(p["related"]["href"])}">{e(p["related"]["label"])}</a>'
     if p.get("note"):
         text += (f'<p class="eyebrow" style="margin:20px 0 -8px">{e(p.get("note_title", ""))}</p>'
                  f'<p>{e(p["note"])}</p>')

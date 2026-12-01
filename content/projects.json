@@ -157,7 +157,11 @@
       "This is a short film pulled from Continuance Part 2 and re-cut with the intention of spreading the story and reaching more people."
     ],
     "note_title": "About the Surfers Not Street Children organization",
-    "note": "Surfers Not Street Children is an award-winning organization founded in Durban, South Africa, in 1998. We empower children and young people at risk of street-connectedness, as well as those already living on the streets, to transform their lives through programs that combine surfing, mentorship and care."
+    "note": "Surfers Not Street Children is an award-winning organization founded in Durban, South Africa, in 1998. We empower children and young people at risk of street-connectedness, as well as those already living on the streets, to transform their lives through programs that combine surfing, mentorship and care.",
+    "related": {
+      "label": "Watch Continuance Part 2 →",
+      "href": "/work/continuance/"
+    }
   },
   {
     "slug": "hill-city",
