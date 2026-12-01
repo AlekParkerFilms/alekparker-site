@@ -258,6 +258,34 @@
     ]
   },
   {
+    "slug": "manduka-fw24",
+    "title": "Manduka — FW24 Campaign",
+    "meta": "Campaign · 30 sec campaign film & product spots",
+    "categories": [
+      "commercial-fashion"
+    ],
+    "credits": [
+      [
+        "Client",
+        "Manduka"
+      ]
+    ],
+    "vimeo": "1247755012",
+    "player_label": "Campaign · 30 sec",
+    "extras_title": "Product spots",
+    "trailers": [
+      {
+        "title": "Product · 30 sec",
+        "vimeo": "1247755169"
+      },
+      {
+        "title": "Product · 15 sec",
+        "vimeo": "1247755082"
+      }
+    ],
+    "still": "manduka-fw24.jpg"
+  },
+  {
     "slug": "outerknown",
     "title": "Outerknown — S.E.A. Jeans",
     "meta": "Commercial · DP / Edit / Color",

@@ -222,6 +222,8 @@ def build_project(p):
         player = '<div class="parts">' + "".join(cells) + "</div>"
     else:
         player = frame(p, embed=True, label="Vimeo embed")
+        if p.get("player_label"):
+            player += f'<div class="meta" style="margin-top:12px">{e(p["player_label"])}</div>'
     text = ""
     if p.get("lede"):
         text += f'<p class="big">{e(p["lede"])}</p>'
@@ -236,7 +238,7 @@ def build_project(p):
     if p.get("trailers"):
         cells = "".join(f'<div>{frame(p, embed=True, vimeo=tr["vimeo"], label=tr["title"], title=p["title"] + " — " + tr["title"])}'
                         f'<div class="meta">{e(tr["title"])}</div></div>' for tr in p["trailers"])
-        trailers = f'<section class="wrap section"><p class="eyebrow">Trailers</p><div class="parts">{cells}</div></section>'
+        trailers = f'<section class="wrap section"><p class="eyebrow">{e(p.get("extras_title", "Trailers"))}</p><div class="parts">{cells}</div></section>'
     eps = ""
     if p.get("episodes"):
         cards = []
