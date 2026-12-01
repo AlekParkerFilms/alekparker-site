@@ -336,13 +336,27 @@
   },
   {
     "slug": "awe-inspired-marsha-p-johnson",
-    "title": "Awe Inspired — Marsha P. Johnson, ft. Indya Moore",
-    "meta": "Jewelry campaign · DP / Edit / Color",
+    "title": "Awe Inspired x Indya Moore — Marsha P. Johnson Campaign",
+    "meta": "Jewelry campaign · Director / DP / Editor",
     "categories": [
       "jewelry-beauty"
     ],
     "vimeo": "",
-    "still": ""
+    "still": "awe-inspired-marsha-p-johnson.jpg",
+    "credits": [
+      [
+        "Client",
+        "Awe Inspired"
+      ],
+      [
+        "Talent",
+        "Indya Moore"
+      ],
+      [
+        "Director, Director of Photography, Editor",
+        "Alek Parker"
+      ]
+    ]
   },
   {
     "slug": "awe-inspired-aura",
