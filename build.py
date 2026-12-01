@@ -132,16 +132,16 @@ def tile(p, large=False):
             f'<span class="tile__t">{e(p["title"])}</span><span class="tile__m">{e(p["meta"])}</span></a>')
 
 
-def cta_band(text="Have a story worth telling?"):
+def cta_band(text="Let’s connect"):
     return (f'<section class="wrap section" style="padding-bottom:120px"><div class="cta-band">'
             f'<div class="cta-band__t">{e(text)}</div>'
-            f'<a class="btn btn--solid" href="/about/#contact">Let’s connect</a></div></section>')
+            f'<a class="btn btn--solid" href="/about/#contact">{"Get in touch" if text == "Let’s connect" else "Let’s connect"}</a></div></section>')
 
 
 def contact_block():
     return f"""<section id="contact" class="wrap section" style="padding-bottom:120px">
 <div class="contact">
-<div class="contact__text"><h2 class="h2">Have a story worth telling?</h2>
+<div class="contact__text"><h2 class="h2">Let’s connect</h2>
 <p>Brand docs, athlete and founder profiles, campaigns. Tell us what you're making and we'll come back with an approach and a budget range.</p></div>
 <div class="contact__actions">
 <a class="btn btn--solid" href="mailto:{e(site['email'])}">{e(site['email'])}</a>
