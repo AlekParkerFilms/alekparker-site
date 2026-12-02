@@ -35,28 +35,22 @@
   },
   "categories": [
     {
-      "slug": "documentary-series",
-      "title": "Documentary & Series",
-      "card": "Character-driven films and episodic series about people worth following.",
-      "intro": "Character-driven films and episodic series about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last."
+      "slug": "documentary-branded",
+      "title": "Documentary x Branded",
+      "card": "Character-driven documentaries, series and branded stories about people worth following.",
+      "intro": "Character-driven documentaries, episodic series and branded stories about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last, with the brand woven into the story instead of bolted onto the end of it."
     },
     {
-      "slug": "branded-documentary",
-      "title": "Branded Documentary",
-      "card": "Founder, athlete and maker stories that make people care about a brand.",
-      "intro": "Founder, athlete and maker stories that make audiences care about a brand. Real people with real stakes, with the brand woven into the story instead of bolted onto the end of it."
+      "slug": "commercial",
+      "title": "Commercial",
+      "card": "Campaign films, launch videos and product spots with a real, unforced look.",
+      "intro": "Campaign films, launch videos and product spots for brands. Elevated, cinematic images that still feel real, built to hold attention in a feed and on a big screen."
     },
     {
-      "slug": "commercial-fashion",
-      "title": "Commercial & Fashion",
-      "card": "Campaign films and product spots with a real, unforced look.",
-      "intro": "Campaign films, product spots and social content for fashion and lifestyle brands. Elevated, cinematic images that still feel real, built to hold attention in a feed and on a big screen."
-    },
-    {
-      "slug": "jewelry-beauty",
-      "title": "Jewelry & Beauty",
-      "card": "Close, tactile detail work, lit and graded to make product feel precious.",
-      "intro": "Close, tactile detail work, lit and graded to make product feel precious, and campaigns built around the people who wear it."
+      "slug": "fashion",
+      "title": "Fashion",
+      "card": "Editorial films and campaigns for fashion, jewelry and beauty brands.",
+      "intro": "Editorial films and campaigns for fashion, jewelry and beauty brands. Close, considered images, lit and graded to make the product, and the people wearing it, feel precious."
     }
   ],
   "featured": [
