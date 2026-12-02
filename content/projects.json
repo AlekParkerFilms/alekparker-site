@@ -347,13 +347,27 @@
   },
   {
     "slug": "jacquie-aiche",
-    "title": "Jacquie Aiche ft. Behati Prinsloo",
-    "meta": "Jewelry campaign · DP / Edit / Color",
+    "title": "Jacquie Aiche featuring Behati Prinsloo",
+    "meta": "Jewelry campaign · Director / DP / Editor",
     "categories": [
       "jewelry-beauty"
     ],
-    "vimeo": "",
-    "still": ""
+    "vimeo": "316494539",
+    "still": "jacquie-aiche.jpg",
+    "credits": [
+      [
+        "Client",
+        "Jacquie Aiche"
+      ],
+      [
+        "Talent",
+        "Behati Prinsloo"
+      ],
+      [
+        "Director, Director of Photography, Editor",
+        "Alek Parker"
+      ]
+    ]
   },
   {
     "slug": "awe-inspired-marsha-p-johnson",
