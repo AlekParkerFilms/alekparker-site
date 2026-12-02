@@ -35,20 +35,20 @@
   },
   "categories": [
     {
-      "slug": "documentary-branded",
-      "title": "Documentary x Branded",
-      "card": "Character-driven documentaries, series and branded stories about people worth following.",
-      "intro": "Character-driven documentaries, episodic series and branded stories about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last, with the brand woven into the story instead of bolted onto the end of it."
+      "slug": "documentary-series",
+      "title": "Documentary x Series",
+      "card": "Character-driven documentaries and episodic series about people worth following.",
+      "intro": "Character-driven documentaries and episodic series about people worth following. We earn the trust of the people on camera, stay with them long enough to find the real story, and shape it so it holds from the first frame to the last."
     },
     {
-      "slug": "commercial",
-      "title": "Commercial",
-      "card": "Campaign films, launch videos and product spots with a real, unforced look.",
-      "intro": "Campaign films, launch videos and product spots for brands. Elevated, cinematic images that still feel real, built to hold attention in a feed and on a big screen."
+      "slug": "commercial-branded",
+      "title": "Commercial x Branded",
+      "card": "Campaign films, launch videos and branded stories with a real, unforced look.",
+      "intro": "Campaign films, launch videos and branded documentaries. Founder, athlete and product stories told with elevated, cinematic images that still feel real, with the brand woven into the story instead of bolted onto the end of it."
     },
     {
-      "slug": "fashion",
-      "title": "Fashion",
+      "slug": "fashion-jewelry",
+      "title": "Fashion x Jewelry",
       "card": "Editorial films and campaigns for fashion, jewelry and beauty brands.",
       "intro": "Editorial films and campaigns for fashion, jewelry and beauty brands. Close, considered images, lit and graded to make the product, and the people wearing it, feel precious."
     }
