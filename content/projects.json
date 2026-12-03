@@ -261,13 +261,13 @@
     "still": "mikey-detemple-aveir-dr.jpg"
   },
   {
-    "slug": "kiki-de-montparnasse-holiday-23",
-    "title": "KIKI DE MONTPARNASSE HOLIDAY 23 Directed By Ellen von Unwerth",
-    "meta": "Fashion campaign · Director of Photography / Edit / Color",
+    "slug": "kiki-de-montparnasse",
+    "title": "KIKI DE MONTPARNASSE Directed By Ellen von Unwerth",
+    "meta": "Fashion campaigns · Director of Photography / Edit / Color",
     "categories": [
       "fashion-jewelry"
     ],
-    "summary": "Holiday 2023 campaign film for Kiki de Montparnasse, directed by Ellen von Unwerth.",
+    "summary": "Two campaign films for Kiki de Montparnasse, Holiday 2023 and Valentine's Day 2024, directed by Ellen von Unwerth.",
     "credits": [
       [
         "Client",
@@ -282,18 +282,33 @@
         "Alek Parker"
       ]
     ],
-    "vimeo": "945089158",
-    "still": "kiki-holiday-23.jpg"
-  },
-  {
-    "slug": "kiki-de-montparnasse",
-    "title": "Kiki de Montparnasse — Valentine’s Day",
-    "meta": "Director of Photography / Edit / Color · Dir. Ellen von Unwerth · 2024",
-    "categories": [
-      "fashion-jewelry"
-    ],
     "vimeo": "",
-    "still": ""
+    "still": "kiki-holiday-23.jpg",
+    "vimeo_parts": [
+      "945089158",
+      "945104269"
+    ],
+    "part_labels": [
+      "Holiday 23",
+      "Valentines Day 2024"
+    ],
+    "still_parts": [
+      "kiki-holiday-23.jpg",
+      "kiki-valentines-24.jpg"
+    ],
+    "poster_players": true,
+    "work_tiles": [
+      {
+        "title": "KIKI DE MONTPARNASSE HOLIDAY 23 Directed By Ellen von Unwerth",
+        "meta": "Fashion campaign · Director of Photography / Edit / Color",
+        "still": "kiki-holiday-23.jpg"
+      },
+      {
+        "title": "KIKI DE MONTPARNASSE Valentines Day 2024 Directed By Ellen von Unwerth",
+        "meta": "Fashion campaign · Director of Photography / Edit / Color · 2024",
+        "still": "kiki-valentines-24.jpg"
+      }
+    ]
   },
   {
     "slug": "vogue-turkey-nara-smith",
