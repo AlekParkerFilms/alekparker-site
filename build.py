@@ -274,6 +274,10 @@ def build_project(p):
             elif tr.get("youtube"):
                 media = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(tr["youtube"])}?rel=0" '
                          f'title="{e(tr["title"])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>')
+            elif tr.get("vimeo") and tr.get("still"):
+                src = vimeo_src(tr["vimeo"]) + "&autoplay=1"
+                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(tr["title"])}">'
+                         f'<img src="/assets/stills/{e(tr["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             else:
                 media = frame(p, embed=True, vimeo=tr["vimeo"], label=tr["title"], title=p["title"] + " — " + tr["title"])
             note = f'<p style="margin-top:8px;font-size:15px;line-height:1.55;color:var(--ink-3)">{e(tr["note"])}</p>' if tr.get("note") else ""

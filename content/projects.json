@@ -189,7 +189,15 @@
         "Director, Director of Photography, Sound, Editor, Color",
         "Alek Parker"
       ]
-    ]
+    ],
+    "trailers": [
+      {
+        "title": "HILL CITY / Mikey DeTemple TRAILER",
+        "vimeo": "413635915",
+        "still": "hill-city-trailer.jpg"
+      }
+    ],
+    "extras_title": "Trailer"
   },
   {
     "slug": "gerry-lopez",
