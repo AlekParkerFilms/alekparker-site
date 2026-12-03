@@ -324,6 +324,8 @@ def build_all_work():
         if not p.get("work_tiles"):
             return tile(p)
         return "".join(tile({**p, **t}) for t in p["work_tiles"])
+    # Projects with a thumbnail first; projects still waiting on one go to the bottom (order otherwise unchanged).
+    order.sort(key=lambda s: 0 if (P[s].get("still") or P[s].get("work_tiles")) else 1)
     grid = "".join(work_tiles(P[s]) for s in order)
     chips = "".join(f'<a class="chip" href="/{c["slug"]}/">{e(c["title"])}</a>' for c in site["categories"])
     body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
