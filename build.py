@@ -27,7 +27,8 @@ def vimeo_src(vid, background=False):
     if h:
         q.append("h=" + h)
     if background:
-        q.append("background=1")
+        q.remove("autopause=1")
+        q += ["background=1", "autopause=0"]
     else:
         q += ["title=0", "byline=0", "portrait=0", "color=A9641E"]
     return f"https://player.vimeo.com/video/{vid}?{'&amp;'.join(q)}"
