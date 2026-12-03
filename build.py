@@ -236,7 +236,14 @@ def build_project(p):
         for i, v in enumerate(p["vimeo_parts"], 1):
             part = dict(p, still=stills[i - 1] if i <= len(stills) else "")
             lab = (p.get("part_labels") or [])[i - 1] if i <= len(p.get("part_labels") or []) else f"Part {i}"
-            cells.append(f'<div>{frame(part, embed=True, vimeo=v, label=lab, title=p["title"] + " — " + lab)}'
+            if p.get("poster_players") and part["still"]:
+                # Show the custom thumbnail with a play button; load the Vimeo player only when clicked.
+                src = vimeo_src(v) + "&autoplay=1"
+                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(p["title"] + " — " + lab)}">'
+                         f'<img src="/assets/stills/{e(part["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
+            else:
+                media = frame(part, embed=True, vimeo=v, label=lab, title=p["title"] + " — " + lab)
+            cells.append(f'<div>{media}'
                          f'<div class="meta">{e(lab)}</div></div>')
         player = '<div class="parts">' + "".join(cells) + "</div>"
     else:
