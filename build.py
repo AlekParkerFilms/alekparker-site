@@ -258,7 +258,19 @@ def build_project(p):
                          f'<div class="meta">{e(lab)}</div></div>')
         player = '<div class="parts">' + "".join(cells) + "</div>"
     else:
-        if p.get("vertical") and p.get("still_vertical") and p.get("vimeo"):
+        if p.get("vertical_films"):
+            # Several vertical films shown together as tall players, three across.
+            cells = []
+            for f in p["vertical_films"]:
+                src = vimeo_src(f["vimeo"]) + "&amp;autoplay=1"
+                if f.get("still"):
+                    media = (f'<div class="frame frame--tall"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(f["title"])}">'
+                             f'<img src="/assets/stills/{e(f["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
+                else:
+                    media = frame(p, embed=True, vimeo=f["vimeo"], label=f["title"], title=f["title"], extra_class="frame--tall")
+                cells.append(f'<div>{media}<div class="meta">{e(f["title"])}</div></div>')
+            player = '<div class="social-grid social-grid--tall">' + "".join(cells) + "</div>"
+        elif p.get("vertical") and p.get("still_vertical") and p.get("vimeo"):
             # Vertical film: tall player with its own vertical thumbnail, centered.
             src = vimeo_src(p["vimeo"]) + "&amp;autoplay=1"
             player = (f'<div class="tall-player"><div class="frame frame--tall"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(p["title"])}">'

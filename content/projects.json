@@ -716,7 +716,7 @@
     ],
     "vimeo": "1252523322",
     "still": "monday-cyan.jpg",
-    "summary": "Campaign film for Monday Swimwear's Cyan collection.",
+    "summary": "Campaign films for Monday Swimwear.",
     "credits": [
       [
         "Client",
@@ -728,7 +728,19 @@
       ]
     ],
     "vertical": true,
-    "still_vertical": "monday-cyan-v.jpg"
+    "still_vertical": "monday-cyan-v.jpg",
+    "vertical_films": [
+      {
+        "title": "MONDAY SWIM Campaign CYAN",
+        "vimeo": "1252523322",
+        "still": "monday-cyan-v.jpg"
+      },
+      {
+        "title": "MONDAY SWIM Campaign MOON",
+        "vimeo": "1252523323",
+        "still": "monday-moon-v.jpg"
+      }
+    ]
   },
   {
     "slug": "jacquie-aiche",
