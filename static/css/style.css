@@ -185,6 +185,10 @@ p{margin:0}
 
 .staging-banner{background:var(--ink);color:var(--bg);text-align:center;font-size:12px;letter-spacing:.08em;padding:8px 16px;text-transform:uppercase}
 
+
+/* Hero reel: a 16:9 background video fills the taller phone frame (cover) */
+.hero .frame--vertical>iframe{width:222.23%;left:-61.12%}
+
 /* Phone */
 @media (max-width:720px){
   :root{--gutter:20px}
