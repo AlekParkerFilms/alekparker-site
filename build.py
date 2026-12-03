@@ -90,7 +90,7 @@ def page(title, body, current="", description=""):
     vimeo_js = '<script src="https://player.vimeo.com/api/player.js" defer></script>' if "player.vimeo.com" in body else ""
     banner = '<div class="staging-banner">Private preview — not yet public</div>' if site.get("staging") else ""
     nav = []
-    for href, label, key in [("/work/", "Work", "work"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
+    for href, label, key in [("/work/", "Work", "work"), ("/#services", "Services", "services"), ("/about/", "About", "about"), ("/about/#contact", "Contact", "contact")]:
         cur = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{href}"{cur}>{label.upper()}</a>')
     return f"""<!doctype html>
@@ -180,6 +180,15 @@ def build_home():
                      f'<p>{e(p.get("summary", ""))}</p><a class="textlink" href="/work/{slug}/">{link}</a></div></div>')
     work = "".join(tile(P[s]) for s in site["selected_work"])
     clients = "".join(f"<li>{e(c)}</li>" for c in site["clients"])
+    sv = site.get("services")
+    services_html = ""
+    if sv:
+        items = "".join(f'<li><span class="services__t">{e(i["title"])}</span><span class="services__b">{e(i["body"])}</span></li>' for i in sv["items"])
+        services_html = (f'<section id="services" class="wrap section"><div class="split">'
+                         f'<div class="split__a"><p class="eyebrow">Services</p><h2 class="h2">{e(sv["title"])}</h2>'
+                         f'<p class="lede" style="font-size:17px;line-height:1.6;margin-top:20px">{e(sv["body"])}</p>'
+                         f'<a class="btn" style="margin-top:28px" href="/about/#contact">Check availability</a></div>'
+                         f'<ul class="services split__b">{items}</ul></div></section>')
     body = f"""<section class="hero wrap">
 <div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>{hero_caption}
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
@@ -189,6 +198,7 @@ def build_home():
 <div class="split__a"><p class="eyebrow">How we work</p><h2 class="h2">{e(hw['title'])}</h2><p class="lede" style="font-size:17px;line-height:1.6;margin-top:20px">{e(hw['body'])}</p></div>
 <ol class="steps split__b">{steps}</ol></div></section>
 <section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
+{services_html}
 <section id="work" class="wrap section"><p class="eyebrow">Featured documentary</p>{''.join(feats)}</section>
 <section class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div>
 <div class="all-work"><a class="btn" href="/work/">All work</a></div></section>

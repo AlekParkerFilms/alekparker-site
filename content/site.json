@@ -121,5 +121,31 @@
       }
     ]
   },
-  "hero_title": "Kelly Slater Lost Tapes Series Open"
+  "hero_title": "Kelly Slater Lost Tapes Series Open",
+  "services": {
+    "title": "Individual services to support your project.",
+    "body": "Alongside full productions, Alek Parker Films offers individual services for teams that already have a production in motion. Bring us in for a single role, on set or in post.",
+    "items": [
+      {
+        "title": "Director of Photography",
+        "body": "Camera and lighting lead for documentaries, commercials and fashion, with our own camera package available."
+      },
+      {
+        "title": "Camera Operator",
+        "body": "An experienced operator to join your camera team, from run-and-gun documentary to multi-camera shoots."
+      },
+      {
+        "title": "Editor",
+        "body": "Story-driven editing for documentaries, branded films and campaigns, from selects to final cut."
+      },
+      {
+        "title": "Colorist",
+        "body": "Color grading from look development through final deliverables."
+      },
+      {
+        "title": "Post Production",
+        "body": "Complete post under one roof: edit, color, sound design and mix, delivered in every format you need."
+      }
+    ]
+  }
 }
