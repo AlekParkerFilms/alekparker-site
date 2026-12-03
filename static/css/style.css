@@ -189,6 +189,16 @@ p{margin:0}
 /* Hero reel: a 16:9 background video fills the taller phone frame (cover) */
 .hero .frame--vertical>iframe{width:222.23%;left:-61.12%}
 
+/* Hero reel overlay: title and sound toggle */
+.hero__media{position:relative}
+.hero__media iframe{pointer-events:none}
+.hero__title{position:absolute;left:20px;bottom:18px;z-index:2;margin:0;max-width:calc(100% - 100px);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#FBF9F4;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.hero__sound{position:absolute;right:16px;bottom:14px;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(26,20,15,.55);color:#FBF9F4;cursor:pointer;transition:background .2s}
+.hero__sound:hover{background:rgba(26,20,15,.8)}
+.hero__sound .i-sound{display:none}
+.hero__sound[aria-pressed="true"] .i-sound{display:block}
+.hero__sound[aria-pressed="true"] .i-muted{display:none}
+
 /* Phone */
 @media (max-width:720px){
   :root{--gutter:20px}

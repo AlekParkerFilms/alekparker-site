@@ -28,7 +28,8 @@ def vimeo_src(vid, background=False):
         q.append("h=" + h)
     if background:
         q.remove("autopause=1")
-        q += ["background=1", "autopause=0"]
+        q += ["autoplay=1", "muted=1", "loop=1", "controls=0", "playsinline=1", "autopause=0",
+              "title=0", "byline=0", "portrait=0"]
     else:
         q += ["title=0", "byline=0", "portrait=0", "color=A9641E"]
     return f"https://player.vimeo.com/video/{vid}?{'&amp;'.join(q)}"
@@ -153,6 +154,13 @@ def contact_block():
 
 def build_home():
     hw = site["how_we_work"]
+    hero_overlay = ""
+    if site.get("hero_vimeo_id"):
+        hero_overlay = (f'<p class="hero__title">{e(site.get("hero_title", ""))}</p>' if site.get("hero_title") else "")
+        hero_overlay += ('<button class="hero__sound" type="button" aria-pressed="false" aria-label="Turn sound on">'
+                         '<svg class="i-muted" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
+                         '<svg class="i-sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'
+                         '</button>')
     hero_wide = frame(label="Hero reel — 30–60 sec loop, muted", embed=True, extra_class="frame--wide",
                       vimeo=site.get("hero_vimeo_id", ""), background=True, title="Showreel")
     hero_tall = frame(label="Hero reel — vertical crop", embed=True, extra_class="frame--vertical",
@@ -173,7 +181,7 @@ def build_home():
     work = "".join(tile(P[s]) for s in site["selected_work"])
     clients = "".join(f"<li>{e(c)}</li>" for c in site["clients"])
     body = f"""<section class="hero wrap">
-{hero_wide}{hero_tall}
+<div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
 <div class="btn-row"><a class="btn btn--solid" href="/about/#contact">Let’s connect</a><a class="btn" href="/work/lost-tapes/">Watch Lost Tapes</a></div></div>
 </section>

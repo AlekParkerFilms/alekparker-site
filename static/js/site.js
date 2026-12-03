@@ -20,7 +20,7 @@
 window.addEventListener('load', function () {
   if (!window.Vimeo) return;
   var frames = Array.prototype.slice.call(document.querySelectorAll('iframe[src*="player.vimeo.com"]'))
-    .filter(function (f) { return f.src.indexOf('background=1') === -1; });
+    .filter(function (f) { return !f.closest('.hero__media'); });
   if (frames.length < 2) return;
   var players = frames.map(function (f) { return new Vimeo.Player(f); });
   players.forEach(function (p) {
@@ -47,3 +47,22 @@ window.addEventListener('load', function () {
     });
   });
 })();
+
+// Hero reel sound toggle: the reel starts muted; this turns sound on or off for the visible copy.
+window.addEventListener('load', function () {
+  var btn = document.querySelector('.hero__sound');
+  if (!btn || !window.Vimeo) return;
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.hero__media iframe'));
+  var players = frames.map(function (f) { return new Vimeo.Player(f); });
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    frames.forEach(function (f, i) {
+      if (f.offsetParent === null) return; // hidden copy (desktop vs phone)
+      var p = players[i];
+      p.setMuted(!on).catch(function () {});
+      if (on) { p.setVolume(1).catch(function () {}); p.play().catch(function () {}); }
+    });
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+  });
+});
