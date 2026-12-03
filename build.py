@@ -234,8 +234,8 @@ def build_project(p):
         # Several films for one client, stacked full width, each with its own title and note.
         cells = []
         for f in p["films"]:
-            src = vimeo_src(f["vimeo"]) + "&autoplay=1"
-            media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(f["title"])}">'
+            src = vimeo_src(f["vimeo"]) + "&amp;autoplay=1"
+            media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(f["title"])}">'
                      f'<img src="/assets/stills/{e(f["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             sub = f'<div class="meta" style="margin-top:6px">{e(f["meta"])}</div>' if f.get("meta") else ""
             note = f'<p class="film__note">{e(f["note"])}</p>' if f.get("note") else ""
@@ -249,8 +249,8 @@ def build_project(p):
             lab = (p.get("part_labels") or [])[i - 1] if i <= len(p.get("part_labels") or []) else f"Part {i}"
             if p.get("poster_players") and part["still"]:
                 # Show the custom thumbnail with a play button; load the Vimeo player only when clicked.
-                src = vimeo_src(v) + "&autoplay=1"
-                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(p["title"] + " — " + lab)}">'
+                src = vimeo_src(v) + "&amp;autoplay=1"
+                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(p["title"] + " — " + lab)}">'
                          f'<img src="/assets/stills/{e(part["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             else:
                 media = frame(part, embed=True, vimeo=v, label=lab, title=p["title"] + " — " + lab)
@@ -286,8 +286,8 @@ def build_project(p):
                 media = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(tr["youtube"])}?rel=0" '
                          f'title="{e(tr["title"])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>')
             elif tr.get("vimeo") and tr.get("still"):
-                src = vimeo_src(tr["vimeo"]) + "&autoplay=1"
-                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(tr["title"])}">'
+                src = vimeo_src(tr["vimeo"]) + "&amp;autoplay=1"
+                media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(tr["title"])}">'
                          f'<img src="/assets/stills/{e(tr["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             else:
                 media = frame(p, embed=True, vimeo=tr["vimeo"], label=tr["title"], title=p["title"] + " — " + tr["title"])
@@ -301,8 +301,8 @@ def build_project(p):
         # Vertical social cuts: shown only on this project page, using Vimeo's own thumbnails.
         def social_media(sv):
             if sv.get("still"):
-                src = vimeo_src(sv["vimeo"]) + "&autoplay=1"
-                return (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(sv["title"])}">'
+                src = vimeo_src(sv["vimeo"]) + "&amp;autoplay=1"
+                return (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(sv["title"])}">'
                         f'<img src="/assets/stills/{e(sv["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             return frame(p, embed=True, vimeo=sv["vimeo"], label=sv["title"], title=sv["title"])
         cells = "".join(
