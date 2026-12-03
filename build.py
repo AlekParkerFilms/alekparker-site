@@ -154,10 +154,10 @@ def contact_block():
 
 def build_home():
     hw = site["how_we_work"]
-    hero_overlay = ""
+    hero_overlay = hero_caption = ""
     if site.get("hero_vimeo_id"):
-        hero_overlay = (f'<p class="hero__title">{e(site.get("hero_title", ""))}</p>' if site.get("hero_title") else "")
-        hero_overlay += ('<button class="hero__sound" type="button" aria-pressed="false" aria-label="Turn sound on">'
+        hero_caption = (f'<p class="hero__title meta">{e(site.get("hero_title", ""))}</p>' if site.get("hero_title") else "")
+        hero_overlay = ('<button class="hero__sound" type="button" aria-pressed="false" aria-label="Turn sound on">'
                          '<svg class="i-muted" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
                          '<svg class="i-sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'
                          '</button>')
@@ -181,7 +181,7 @@ def build_home():
     work = "".join(tile(P[s]) for s in site["selected_work"])
     clients = "".join(f"<li>{e(c)}</li>" for c in site["clients"])
     body = f"""<section class="hero wrap">
-<div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>
+<div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>{hero_caption}
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
 <div class="btn-row"><a class="btn btn--solid" href="/about/#contact">Let’s connect</a><a class="btn" href="/work/lost-tapes/">Watch Lost Tapes</a></div></div>
 </section>
