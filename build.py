@@ -282,6 +282,12 @@ def build_project(p):
             return f'<div>{media}<div class="meta"{style}>{e(tr["title"])}</div>{sub}{note}</div>'
         cells = "".join(extra(tr) for tr in p["trailers"])
         trailers = f'<section class="wrap section"><p class="eyebrow">{e(p.get("extras_title", "Trailers"))}</p><div class="parts">{cells}</div></section>'
+    if p.get("social"):
+        # Vertical social cuts: shown only on this project page, using Vimeo's own thumbnails.
+        cells = "".join(
+            f'<div>{frame(p, embed=True, vimeo=sv["vimeo"], label=sv["title"], title=sv["title"], extra_class="frame--vertical")}'
+            f'<div class="meta">{e(sv["title"])}</div></div>' for sv in p["social"])
+        trailers += f'<section class="wrap section"><p class="eyebrow">{e(p.get("social_title", "Social"))}</p><div class="social-grid">{cells}</div></section>'
     eps = ""
     if p.get("episodes"):
         cards = []

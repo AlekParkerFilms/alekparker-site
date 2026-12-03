@@ -320,7 +320,22 @@
         "still": "sandals-for-the-love-of-travel-jm.jpg"
       }
     ],
-    "poster_players": true
+    "poster_players": true,
+    "social": [
+      {
+        "title": "For The Love Of Travel M&D Sailing ASMR",
+        "vimeo": "1252482967"
+      },
+      {
+        "title": "For The Love Of Travel M&D Waterfall ASMR",
+        "vimeo": "1252482970"
+      },
+      {
+        "title": "For The Love Of Travel J&M Dancing ASMR",
+        "vimeo": "1252482969"
+      }
+    ],
+    "social_title": "Social"
   },
   {
     "slug": "jimmy-choo",

@@ -167,6 +167,10 @@ p{margin:0}
 .parts{display:flex;flex-wrap:wrap;gap:32px}
 .parts>div{flex:1 1 520px;min-width:0}
 .parts .meta{margin-top:12px}
+.frame--vertical{aspect-ratio:9/16}
+.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:960px}
+.social-grid .meta{margin-top:12px}
+@media (max-width:700px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 
 /* About */
 .about-top{display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;padding-top:64px}
