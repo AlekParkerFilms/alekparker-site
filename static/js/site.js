@@ -77,5 +77,8 @@ document.querySelectorAll('.yt-facade').forEach(function (btn) {
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     btn.replaceWith(f);
+    if (window.Vimeo) document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
+      if (!v.closest('.hero__media')) new Vimeo.Player(v).pause().catch(function () {});
+    });
   });
 });
