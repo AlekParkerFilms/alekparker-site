@@ -268,7 +268,8 @@ def build_project(p):
                 media = frame(p, embed=True, vimeo=tr["vimeo"], label=tr["title"], title=p["title"] + " — " + tr["title"])
             note = f'<p style="margin-top:8px;font-size:15px;line-height:1.55;color:var(--ink-3)">{e(tr["note"])}</p>' if tr.get("note") else ""
             sub = f'<div class="meta" style="margin-top:4px">{e(tr["meta"])}</div>' if tr.get("meta") else ""
-            return f'<div>{media}<div class="meta" style="color:var(--ink)">{e(tr["title"])}</div>{sub}{note}</div>'
+            style = ' style="color:var(--ink)"' if tr.get("note") else ""
+            return f'<div>{media}<div class="meta"{style}>{e(tr["title"])}</div>{sub}{note}</div>'
         cells = "".join(extra(tr) for tr in p["trailers"])
         trailers = f'<section class="wrap section"><p class="eyebrow">{e(p.get("extras_title", "Trailers"))}</p><div class="parts">{cells}</div></section>'
     eps = ""
