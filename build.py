@@ -230,6 +230,17 @@ def build_project(p):
         player = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={e(p["youtube_playlist"])}" '
                   f'title="{e(p["title"])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
                   f'<a class="textlink" style="margin-top:16px" href="https://www.youtube.com/playlist?list={e(p["youtube_playlist"])}" rel="noopener">Watch all {len(p.get("episodes", []))} episodes on the World Surf League YouTube channel →</a>')
+    elif p.get("films"):
+        # Several films for one client, stacked full width, each with its own title and note.
+        cells = []
+        for f in p["films"]:
+            src = vimeo_src(f["vimeo"]) + "&autoplay=1"
+            media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{e(src)}" aria-label="Play {e(f["title"])}">'
+                     f'<img src="/assets/stills/{e(f["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
+            sub = f'<div class="meta" style="margin-top:6px">{e(f["meta"])}</div>' if f.get("meta") else ""
+            note = f'<p class="film__note">{e(f["note"])}</p>' if f.get("note") else ""
+            cells.append(f'<div class="film">{media}<div class="film__t">{e(f["title"])}</div>{sub}{note}</div>')
+        player = '<div class="films">' + "".join(cells) + "</div>"
     elif p.get("vimeo_parts"):
         stills = p.get("still_parts") or []
         cells = []

@@ -416,55 +416,14 @@
     "still": "jlab-jbuds-mini.jpg"
   },
   {
-    "slug": "save-khaki-supima",
-    "title": "Save Khaki United, The Supima Cotton Story",
-    "meta": "Brand film · Director / Director of Photography / Edit / Color",
+    "slug": "save-khaki-united",
+    "title": "Save Khaki United",
+    "meta": "Brand films & campaign · Director / Director of Photography / Edit / Color",
     "categories": [
-      "commercial-branded"
-    ],
-    "summary": "A brand video for Save Khaki United telling their story of American manufacturing and using the best quality Supima cotton.",
-    "credits": [
-      [
-        "Client",
-        "Save Khaki United"
-      ],
-      [
-        "Director, Director of Photography, Editor, Color",
-        "Alek Parker"
-      ]
-    ],
-    "vimeo": "1247802695",
-    "still": "save-khaki-supima.jpg"
-  },
-  {
-    "slug": "save-khaki-bull-dog-denim",
-    "title": "Save Khaki United - Making of the Bull Dog Denim",
-    "meta": "Brand film · Director / Director of Photography / Edit / Color / Sound",
-    "categories": [
-      "commercial-branded"
-    ],
-    "summary": "A brand video for Save Khaki United showing the making of the Bull Dog Denim and Bull Dog Trucker for their 20th anniversary.",
-    "credits": [
-      [
-        "Client",
-        "Save Khaki United"
-      ],
-      [
-        "Director, Director of Photography, Editor, Color, Sound",
-        "Alek Parker"
-      ]
-    ],
-    "vimeo": "1247802993",
-    "still": "save-khaki-bull-dog-denim.jpg"
-  },
-  {
-    "slug": "save-khaki-fall",
-    "title": "Save Khaki United Fall Campaign",
-    "meta": "Fashion campaign · Director / Director of Photography / Edit / Color",
-    "categories": [
+      "commercial-branded",
       "fashion-jewelry"
     ],
-    "summary": "Fall campaign film for Save Khaki United.",
+    "summary": "Three films for Save Khaki United: the story of their Supima cotton, the making of the Bull Dog Denim for their 20th anniversary, and their fall campaign.",
     "credits": [
       [
         "Client",
@@ -473,10 +432,54 @@
       [
         "Director, Director of Photography, Editor, Color",
         "Alek Parker"
+      ],
+      [
+        "Sound (Making of the Bull Dog Denim)",
+        "Alek Parker"
       ]
     ],
-    "vimeo": "1247803243",
-    "still": "save-khaki-fall.jpg"
+    "vimeo": "",
+    "still": "save-khaki-supima.jpg",
+    "films": [
+      {
+        "title": "Save Khaki United, The Supima Cotton Story",
+        "vimeo": "1247802695",
+        "still": "save-khaki-supima.jpg",
+        "meta": "Director / Director of Photography / Edit / Color",
+        "note": "A brand video for Save Khaki United telling their story of American manufacturing and using the best quality Supima cotton."
+      },
+      {
+        "title": "Save Khaki United - Making of the Bull Dog Denim",
+        "vimeo": "1247802993",
+        "still": "save-khaki-bull-dog-denim.jpg",
+        "meta": "Director / Director of Photography / Edit / Color / Sound",
+        "note": "A brand video for Save Khaki United showing the making of the Bull Dog Denim and Bull Dog Trucker for their 20th anniversary."
+      },
+      {
+        "title": "Save Khaki United Fall Campaign",
+        "vimeo": "1247803243",
+        "still": "save-khaki-fall.jpg",
+        "meta": "Director / Director of Photography / Edit / Color",
+        "note": "Fall campaign film for Save Khaki United."
+      }
+    ],
+    "work_tiles": [
+      {
+        "title": "Save Khaki United, The Supima Cotton Story",
+        "meta": "Brand film · Director / Director of Photography / Edit / Color",
+        "still": "save-khaki-supima.jpg"
+      },
+      {
+        "title": "Save Khaki United - Making of the Bull Dog Denim",
+        "meta": "Brand film · Director / Director of Photography / Edit / Color / Sound",
+        "still": "save-khaki-bull-dog-denim.jpg"
+      },
+      {
+        "title": "Save Khaki United Fall Campaign",
+        "meta": "Fashion campaign · Director / Director of Photography / Edit / Color",
+        "still": "save-khaki-fall.jpg"
+      }
+    ]
   },
   {
     "slug": "mikey-detemple-hurley",
