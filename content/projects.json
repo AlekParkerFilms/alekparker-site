@@ -184,13 +184,23 @@
   },
   {
     "slug": "four-sigmatic",
-    "title": "Four Sigmatic — The Man Who Created Mushroom Coffee",
-    "meta": "Branded documentary · DP / Edit / Color",
+    "title": "The Man Who Created Mushroom Coffee | Four Sigmatic",
+    "meta": "Branded documentary · Director / DP / Edit / Color / Sound",
     "categories": [
       "commercial-branded"
     ],
-    "vimeo": "",
-    "still": ""
+    "vimeo": "316501420",
+    "still": "four-sigmatic.jpg",
+    "credits": [
+      [
+        "Client",
+        "Four Sigmatic"
+      ],
+      [
+        "Director, Director of Photography, Editor, Color, Sound",
+        "Alek Parker"
+      ]
+    ]
   },
   {
     "slug": "mikey-detemple-aveir-dr",
