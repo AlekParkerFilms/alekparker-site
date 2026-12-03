@@ -413,7 +413,15 @@
       ]
     ],
     "vimeo": "1247754632",
-    "still": "jlab-jbuds-mini.jpg"
+    "still": "jlab-jbuds-mini.jpg",
+    "social": [
+      {
+        "title": "JBUDS MINI Social NOISE CANCEL",
+        "vimeo": "1252516119",
+        "still": "jlab-social-noise-cancel.jpg"
+      }
+    ],
+    "social_title": "Social"
   },
   {
     "slug": "save-khaki-united",
