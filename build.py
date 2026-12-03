@@ -258,7 +258,13 @@ def build_project(p):
                          f'<div class="meta">{e(lab)}</div></div>')
         player = '<div class="parts">' + "".join(cells) + "</div>"
     else:
-        player = frame(p, embed=True, label="Vimeo embed")
+        if p.get("vertical") and p.get("still_vertical") and p.get("vimeo"):
+            # Vertical film: tall player with its own vertical thumbnail, centered.
+            src = vimeo_src(p["vimeo"]) + "&amp;autoplay=1"
+            player = (f'<div class="tall-player"><div class="frame frame--tall"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(p["title"])}">'
+                      f'<img src="/assets/stills/{e(p["still_vertical"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div></div>')
+        else:
+            player = frame(p, embed=True, label="Vimeo embed")
         if p.get("player_label"):
             player += f'<div class="meta" style="margin-top:12px">{e(p["player_label"])}</div>'
     text = ""
