@@ -875,12 +875,23 @@
   },
   {
     "slug": "awe-inspired-aura",
-    "title": "Awe Inspired — Aura Campaign",
-    "meta": "Jewelry campaign · Cinematography / Edit",
+    "title": "AWE INSPIRED, AURA Campaign",
+    "meta": "Jewelry campaign · Director / Director of Photography / Edit / Color",
     "categories": [
       "fashion-jewelry"
     ],
-    "vimeo": "",
-    "still": ""
+    "vimeo": "565881777",
+    "still": "awe-inspired-aura.jpg",
+    "summary": "Aura campaign film for Awe Inspired jewelry.",
+    "credits": [
+      [
+        "Client",
+        "Awe Inspired"
+      ],
+      [
+        "Director, Director of Photography, Editor, Color",
+        "Alek Parker"
+      ]
+    ]
   }
 ]
