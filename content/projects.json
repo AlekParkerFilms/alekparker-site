@@ -338,6 +338,27 @@
     "social_title": "Social"
   },
   {
+    "slug": "jlab-jbuds-mini",
+    "title": "JLab Commercial for the JBuds Mini",
+    "meta": "Commercial · Director / Director of Photography / Edit / Color",
+    "categories": [
+      "commercial-branded"
+    ],
+    "summary": "A commercial for JLab's JBuds Mini earbuds.",
+    "credits": [
+      [
+        "Client",
+        "JLab"
+      ],
+      [
+        "Director, Director of Photography, Editor, Color",
+        "Alek Parker"
+      ]
+    ],
+    "vimeo": "1247754632",
+    "still": "jlab-jbuds-mini.jpg"
+  },
+  {
     "slug": "jimmy-choo",
     "title": "Jimmy Choo Autumn 2022 — Behind the Scenes with Kendall Jenner",
     "meta": "Behind the scenes · Director of Photography · 2022",
