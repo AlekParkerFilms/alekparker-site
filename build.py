@@ -261,7 +261,10 @@ def build_project(p):
     trailers = ""
     if p.get("trailers"):
         def extra(tr):
-            if tr.get("youtube"):
+            if tr.get("youtube") and tr.get("still"):
+                media = (f'<div class="frame"><button class="yt-facade" type="button" data-yt="{e(tr["youtube"])}" aria-label="Play {e(tr["title"])}">'
+                         f'<img src="/assets/stills/{e(tr["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
+            elif tr.get("youtube"):
                 media = (f'<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(tr["youtube"])}?rel=0" '
                          f'title="{e(tr["title"])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>')
             else:

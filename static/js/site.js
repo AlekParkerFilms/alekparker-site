@@ -66,3 +66,16 @@ window.addEventListener('load', function () {
     btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
   });
 });
+
+// YouTube videos with a custom thumbnail: show the thumbnail, load the player only when clicked.
+document.querySelectorAll('.yt-facade').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var id = btn.getAttribute('data-yt');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
