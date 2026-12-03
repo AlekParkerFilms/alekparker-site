@@ -278,7 +278,7 @@
   },
   {
     "slug": "sandals-for-the-love-of-travel",
-    "title": "For the Love of Travel | Condé Nast Traveler x Sandals Resorts",
+    "title": "Condé Nast Traveler for Sandals Resort - For The Love Of Travel",
     "meta": "Branded films · Director of Photography",
     "categories": [
       "commercial-branded"
@@ -307,6 +307,18 @@
     "still_parts": [
       "sandals-for-the-love-of-travel.jpg",
       "sandals-for-the-love-of-travel-jm.jpg"
+    ],
+    "work_tiles": [
+      {
+        "title": "Condé Nast Traveler for Sandals Resort - For The Love Of Travel M&D",
+        "meta": "Branded film · Director of Photography",
+        "still": "sandals-for-the-love-of-travel.jpg"
+      },
+      {
+        "title": "Condé Nast Traveler for Sandals Resort - For The Love Of Travel J&M",
+        "meta": "Branded film · Director of Photography",
+        "still": "sandals-for-the-love-of-travel-jm.jpg"
+      }
     ]
   },
   {

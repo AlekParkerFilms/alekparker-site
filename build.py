@@ -306,7 +306,12 @@ def build_all_work():
     for s in site["featured"] + site["selected_work"] + [p["slug"] for p in projects]:
         if s in P and s not in order:
             order.append(s)
-    grid = "".join(tile(P[s]) for s in order)
+    def work_tiles(p):
+        # A project with several films can show one tile per film on All Work, all linking to its page.
+        if not p.get("work_tiles"):
+            return tile(p)
+        return "".join(tile({**p, **t}) for t in p["work_tiles"])
+    grid = "".join(work_tiles(P[s]) for s in order)
     chips = "".join(f'<a class="chip" href="/{c["slug"]}/">{e(c["title"])}</a>' for c in site["categories"])
     body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
 <p class="eyebrow">Work</p><h1 class="h1">All work</h1>
