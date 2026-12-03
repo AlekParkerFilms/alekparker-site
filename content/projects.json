@@ -279,11 +279,11 @@
   {
     "slug": "sandals-for-the-love-of-travel",
     "title": "For the Love of Travel | Condé Nast Traveler x Sandals Resorts",
-    "meta": "Branded film · Director of Photography",
+    "meta": "Branded films · Director of Photography",
     "categories": [
       "commercial-branded"
     ],
-    "summary": "For the Love of Travel, a branded film produced by Condé Nast Traveler and Sandals Resorts.",
+    "summary": "For the Love of Travel, a pair of branded films produced by Condé Nast Traveler and Sandals Resorts.",
     "credits": [
       [
         "Produced by",
@@ -294,8 +294,20 @@
         "Alek Parker"
       ]
     ],
-    "vimeo": "1252283187",
-    "still": "sandals-for-the-love-of-travel.jpg"
+    "vimeo": "",
+    "still": "sandals-for-the-love-of-travel.jpg",
+    "vimeo_parts": [
+      "1252283187",
+      "1252283188"
+    ],
+    "part_labels": [
+      "M&D",
+      "J&M"
+    ],
+    "still_parts": [
+      "sandals-for-the-love-of-travel.jpg",
+      "sandals-for-the-love-of-travel-jm.jpg"
+    ]
   },
   {
     "slug": "jimmy-choo",
