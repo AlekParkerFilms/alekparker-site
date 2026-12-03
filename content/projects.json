@@ -257,7 +257,7 @@
     "categories": [
       "fashion-jewelry"
     ],
-    "summary": "Two campaign films for Kiki de Montparnasse, Holiday 2023 and Valentine's Day 2024, directed by Ellen von Unwerth.",
+    "summary": "Two campaign films for Kiki de Montparnasse, Holiday and Valentine's Day, directed by Ellen von Unwerth.",
     "credits": [
       [
         "Client",
@@ -279,8 +279,8 @@
       "945104269"
     ],
     "part_labels": [
-      "Holiday 23",
-      "Valentines Day 2024"
+      "Holiday",
+      "Valentines Day"
     ],
     "still_parts": [
       "kiki-holiday-23.jpg",
@@ -289,13 +289,13 @@
     "poster_players": true,
     "work_tiles": [
       {
-        "title": "KIKI DE MONTPARNASSE HOLIDAY 23 Directed By Ellen von Unwerth",
+        "title": "KIKI DE MONTPARNASSE HOLIDAY Directed By Ellen von Unwerth",
         "meta": "Fashion campaign · Director of Photography / Edit / Color",
         "still": "kiki-holiday-23.jpg"
       },
       {
-        "title": "KIKI DE MONTPARNASSE Valentines Day 2024 Directed By Ellen von Unwerth",
-        "meta": "Fashion campaign · Director of Photography / Edit / Color · 2024",
+        "title": "KIKI DE MONTPARNASSE Valentines Day Directed By Ellen von Unwerth",
+        "meta": "Fashion campaign · Director of Photography / Edit / Color",
         "still": "kiki-valentines-24.jpg"
       }
     ]
