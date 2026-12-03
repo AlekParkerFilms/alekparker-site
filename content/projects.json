@@ -404,13 +404,27 @@
   },
   {
     "slug": "outerknown",
-    "title": "Outerknown — S.E.A. Jeans",
-    "meta": "Commercial · DP / Edit / Color",
+    "title": "Outerknown S.E.A. Jeans featuring Kelly Slater",
+    "meta": "Commercial · Director / DP",
     "categories": [
       "commercial-branded"
     ],
-    "vimeo": "",
-    "still": ""
+    "vimeo": "1247802160",
+    "still": "outerknown-sea-jeans.jpg",
+    "credits": [
+      [
+        "Client",
+        "Outerknown"
+      ],
+      [
+        "Talent",
+        "Kelly Slater"
+      ],
+      [
+        "Director, Director of Photography",
+        "Alek Parker"
+      ]
+    ]
   },
   {
     "slug": "monday-swimwear",
