@@ -302,13 +302,13 @@ def build_project(p):
         def social_media(sv):
             if sv.get("still"):
                 src = vimeo_src(sv["vimeo"]) + "&amp;autoplay=1"
-                return (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(sv["title"])}">'
+                return (f'<div class="frame{" frame--tall" if p.get("social_vertical") else ""}"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(sv["title"])}">'
                         f'<img src="/assets/stills/{e(sv["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             return frame(p, embed=True, vimeo=sv["vimeo"], label=sv["title"], title=sv["title"])
         cells = "".join(
             f'<div>{social_media(sv)}'
             f'<div class="meta">{e(sv["title"])}</div></div>' for sv in p["social"])
-        trailers += f'<section class="wrap section"><p class="eyebrow">{e(p.get("social_title", "Social"))}</p><div class="social-grid">{cells}</div></section>'
+        trailers += f'<section class="wrap section"><p class="eyebrow">{e(p.get("social_title", "Social"))}</p><div class="social-grid{" social-grid--tall" if p.get("social_vertical") else ""}">{cells}</div></section>'
     eps = ""
     if p.get("episodes"):
         cards = []

@@ -418,20 +418,21 @@
       {
         "title": "JBUDS MINI Social NOISE CANCEL",
         "vimeo": "1252516119",
-        "still": "jlab-social-noise-cancel.jpg"
+        "still": "jlab-social-noise-cancel-v.jpg"
       },
       {
         "title": "JBUDS MINI Social \"MINI SIZE\"",
         "vimeo": "1252494471",
-        "still": "jlab-social-mini-size.jpg"
+        "still": "jlab-social-mini-size-v.jpg"
       },
       {
         "title": "JBUDS MINI Social \"FIND MY\"",
         "vimeo": "1252494474",
-        "still": "jlab-social-find-my.jpg"
+        "still": "jlab-social-find-my-v.jpg"
       }
     ],
-    "social_title": "Social"
+    "social_title": "Social",
+    "social_vertical": true
   },
   {
     "slug": "save-khaki-united",
