@@ -410,6 +410,10 @@
       [
         "Director, Director of Photography, Editor, Color",
         "Alek Parker"
+      ],
+      [
+        "Music, Sound Design & Mix",
+        "Got Moves"
       ]
     ],
     "vimeo": "1247754632",
@@ -432,7 +436,11 @@
       }
     ],
     "social_title": "Social",
-    "social_vertical": true
+    "social_vertical": true,
+    "body": [
+      "This commercial for JLab's JBuds Mini earbuds had the creative already approved when I came on to the project. I worked with the producer and client to bring their vision to life over a 2-day production and a limited 5 days of post production.",
+      "Music, sound design and sound mix by Got Moves."
+    ]
   },
   {
     "slug": "save-khaki-united",
