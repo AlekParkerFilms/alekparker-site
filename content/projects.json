@@ -164,13 +164,32 @@
   },
   {
     "slug": "hill-city",
-    "title": "Hill City — Mikey DeTemple",
-    "meta": "Short film · Director / Director of Photography / Edit / Color",
+    "title": "HILL CITY / Mikey DeTemple Short Film",
+    "meta": "Branded short film · Director / Director of Photography / Sound / Edit / Color",
     "categories": [
       "documentary-series"
     ],
-    "vimeo": "",
-    "still": ""
+    "vimeo": "415733213",
+    "still": "hill-city.jpg",
+    "summary": "Branded by Hill City, a short film profiling Mikey DeTemple as a surfer and photographer living in New York City.",
+    "body": [
+      "Branded by Hill City, this is a short film profiling Mikey DeTemple as a surfer and photographer living in New York City. As a harsh winter storm hits the city, Mikey books a last-minute flight to escape the snow and chase the winter swell to Barbados.",
+      "This was a scrappy project where I was operating solo to document Mikey's story."
+    ],
+    "credits": [
+      [
+        "Client",
+        "Hill City"
+      ],
+      [
+        "Talent",
+        "Mikey DeTemple"
+      ],
+      [
+        "Director, Director of Photography, Sound, Editor, Color",
+        "Alek Parker"
+      ]
+    ]
   },
   {
     "slug": "gerry-lopez",
