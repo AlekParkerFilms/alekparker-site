@@ -194,13 +194,13 @@ def build_home():
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
 <div class="btn-row"><a class="btn btn--solid" href="#selected-work">View work</a><a class="btn" href="/about/#contact">Let’s connect</a></div></div>
 </section>
+<section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
 <section id="selected-work" class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div>
 <div class="all-work"><a class="btn" href="/work/">All work</a></div></section>
 <section id="work" class="wrap section"><p class="eyebrow">Featured documentary</p>{''.join(feats)}</section>
 <section class="wrap section"><div class="split">
 <div class="split__a"><p class="eyebrow">How we work</p><h2 class="h2">{e(hw['title'])}</h2><p class="lede" style="font-size:17px;line-height:1.6;margin-top:20px">{e(hw['body'])}</p></div>
 <ol class="steps split__b">{steps}</ol></div></section>
-<section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
 {services_html}
 <section class="wrap section"><p class="eyebrow">Clients</p><ul class="clients">{clients}</ul></section>
 {contact_block()}"""
