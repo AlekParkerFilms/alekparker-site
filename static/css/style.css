@@ -9,7 +9,7 @@
   --line:#D6CFC0;
   --frame-line:#000000;
   --field-line:#C4BCAB;
-  --accent:#A9641E;
+  --accent:#A0784E;
   --on-accent:#FBF9F4;
   --font:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
   --max:1360px;
@@ -42,9 +42,9 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn--solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
-.btn--solid:hover{background:#8E5317;border-color:#8E5317;color:var(--on-accent)}
+.btn--solid:hover{background:#85623F;border-color:#85623F;color:var(--on-accent)}
 .textlink{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.textlink:hover{color:#8E5317}
+.textlink:hover{color:#85623F}
 
 /* Header */
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
