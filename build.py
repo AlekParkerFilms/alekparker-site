@@ -390,7 +390,6 @@ def build_about():
 <div class="about-top__img">{portrait}</div>
 <div class="about-top__text"><p class="eyebrow">About</p><h1 class="h1">{e(a['headline'])}</h1><div class="prose">{paras}</div></div>
 </section>
-<section class="wrap section"><p class="eyebrow">Selected credits</p><div class="credit-list">{credits}</div></section>
 <section id="contact" class="wrap section" style="padding-bottom:120px"><div class="about-contact">
 <div class="about-contact__text"><h2 class="h2">Let's make something.</h2>
 <p>Share a little about the project and we'll reply within two business days with questions, an approach and a budget range.</p>
