@@ -192,7 +192,7 @@ def build_home():
     body = f"""<section class="hero wrap">
 <div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>{hero_caption}
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
-<div class="btn-row"><a class="btn btn--solid" href="/about/#contact">Let’s connect</a><a class="btn" href="/work/lost-tapes/">Watch Lost Tapes</a></div></div>
+<div class="btn-row"><a class="btn btn--solid" href="#selected-work">View work</a><a class="btn" href="/about/#contact">Let’s connect</a></div></div>
 </section>
 <section class="wrap section"><div class="split">
 <div class="split__a"><p class="eyebrow">How we work</p><h2 class="h2">{e(hw['title'])}</h2><p class="lede" style="font-size:17px;line-height:1.6;margin-top:20px">{e(hw['body'])}</p></div>
@@ -200,7 +200,7 @@ def build_home():
 <section class="wrap section"><p class="eyebrow">What we make</p><div class="cards">{cards}</div></section>
 {services_html}
 <section id="work" class="wrap section"><p class="eyebrow">Featured documentary</p>{''.join(feats)}</section>
-<section class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div>
+<section id="selected-work" class="wrap section"><p class="eyebrow">Selected work</p><div class="grid">{work}</div>
 <div class="all-work"><a class="btn" href="/work/">All work</a></div></section>
 <section class="wrap section"><p class="eyebrow">Clients</p><ul class="clients">{clients}</ul></section>
 {contact_block()}"""
