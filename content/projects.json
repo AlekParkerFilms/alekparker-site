@@ -2,7 +2,7 @@
   {
     "slug": "lost-tapes",
     "title": "Kelly Slater: Lost Tapes",
-    "meta": "11-part series · World Surf League · 2022",
+    "meta": "11-part series · World Surf League",
     "categories": [
       "documentary-series"
     ],
@@ -32,10 +32,6 @@
       [
         "Producer, Director, Director of Photography, Writer",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2022"
       ]
     ],
     "vimeo": "1249797167",
@@ -91,7 +87,7 @@
   {
     "slug": "continuance",
     "title": "Kelly Slater: Continuance",
-    "meta": "Two-part short documentary · Vimeo Staff Pick · 2017",
+    "meta": "Two-part short documentary · Vimeo Staff Pick",
     "categories": [
       "documentary-series"
     ],
@@ -108,10 +104,6 @@
       [
         "Director",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2017"
       ]
     ],
     "vimeo": "",
@@ -223,7 +215,7 @@
       {
         "title": "This is Four Sigmatic | Everyday Magic of Mushrooms",
         "youtube": "jSHz0yGBLb0",
-        "meta": "Brand film · 1:35 · Four Sigmatic YouTube channel · 2018 · 1M+ views",
+        "meta": "Brand film · 1:35 · Four Sigmatic YouTube channel · 1M+ views",
         "note": "A short introduction to the Finnish founders who first put mushrooms in coffee in 2012, and the superfood company they built from a tradition of chaga mushroom tea.",
         "still": "four-sigmatic-brand-film.jpg"
       }
@@ -511,7 +503,7 @@
   {
     "slug": "mikey-detemple-hurley",
     "title": "Mikey DeTemple x Hurley Collection",
-    "meta": "Fashion collaboration · Director of Photography / Color · 2026",
+    "meta": "Fashion collaboration · Director of Photography / Color",
     "categories": [
       "fashion-jewelry"
     ],
@@ -528,10 +520,6 @@
       [
         "Director of Photography, Color",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2026"
       ]
     ],
     "vimeo": "1246735148",
@@ -539,8 +527,8 @@
   },
   {
     "slug": "jimmy-choo",
-    "title": "Jimmy Choo Autumn 2022 — Behind the Scenes with Kendall Jenner",
-    "meta": "Behind the scenes · Director of Photography · 2022",
+    "title": "Jimmy Choo Autumn — Behind the Scenes with Kendall Jenner",
+    "meta": "Behind the scenes · Director of Photography",
     "categories": [
       "fashion-jewelry"
     ],
@@ -554,17 +542,13 @@
       [
         "Director of Photography",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2022"
       ]
     ]
   },
   {
     "slug": "outerknown-better-choice",
     "title": "Outerknown — The Better Choice ft. Kelly Slater",
-    "meta": "Commercial · Director / Director of Photography · 90 & 15 second spots · 2023",
+    "meta": "Commercial · Director / Director of Photography · 90 & 15 second spots",
     "categories": [
       "commercial-branded"
     ],
@@ -581,10 +565,6 @@
       [
         "Director, Director of Photography",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2023"
       ]
     ],
     "vimeo": "",
@@ -650,7 +630,7 @@
   {
     "slug": "manduka-fw24",
     "title": "Manduka — FW24 Campaign",
-    "meta": "Campaign · Director of Photography · 2024",
+    "meta": "Campaign · Director of Photography",
     "categories": [
       "commercial-branded"
     ],
@@ -662,10 +642,6 @@
       [
         "Director of Photography",
         "Alek Parker"
-      ],
-      [
-        "Released",
-        "2024"
       ]
     ],
     "vimeo": "1247755012",
