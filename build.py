@@ -382,7 +382,12 @@ def build_about():
                 else '<div class="frame"><span class="frame__label">[ Portrait — on set or in the water ]</span></div>')
     credits = "".join(f'<div><span class="y">{e(c["year"])}</span><span class="t">{e(c["title"])}</span><span class="r">{e(c["role"])}</span></div>'
                       for c in a["credits"])
-    if site.get("form_endpoint"):
+    if site.get("form_netlify"):
+        # Netlify Forms: Netlify collects submissions and emails them; the hidden field is a spam trap.
+        form_open = ('<form class="form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website">'
+                     '<input type="hidden" name="form-name" value="contact">'
+                     '<p hidden><label>Leave this empty<input name="company_website"></label></p>')
+    elif site.get("form_endpoint"):
         form_open = f'<form class="form" action="{e(site["form_endpoint"])}" method="POST">'
     else:
         form_open = f'<form class="form" action="mailto:{e(site["email"])}" method="post" enctype="text/plain">'
@@ -409,6 +414,25 @@ def write(rel, text):
     path.write_text(text)
 
 
+def build_extras():
+    # Thank-you page after the contact form, a 404 page, and a sitemap for search engines.
+    thanks = ('<section class="wrap page-head" style="padding-bottom:160px"><p class="eyebrow">Message sent</p>'
+              '<h1 class="h1">Thanks for reaching out.</h1>'
+              '<p class="lede">We\'ll reply within two business days with questions, an approach and a budget range.</p>'
+              '<div class="btn-row" style="margin-top:32px"><a class="btn btn--solid" href="/work/">View work</a><a class="btn" href="/">Home</a></div></section>')
+    write("thanks/index.html", page("Thanks", thanks))
+    lost = ('<section class="wrap page-head" style="padding-bottom:160px"><p class="eyebrow">Page not found</p>'
+            '<h1 class="h1">This page has moved or no longer exists.</h1>'
+            '<div class="btn-row" style="margin-top:32px"><a class="btn btn--solid" href="/work/">View work</a><a class="btn" href="/">Home</a></div></section>')
+    write("404.html", page("Page not found", lost))
+    base = site.get("site_url", "").rstrip("/")
+    if base and not site.get("staging"):
+        urls = ["/", "/about/", "/work/"] + [f"/{c['slug']}/" for c in site["categories"]] + [f"/work/{p['slug']}/" for p in projects]
+        xml = "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls)
+        write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>\n')
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -422,6 +446,7 @@ def main():
         build_category(c)
     for p in projects:
         build_project(p)
+    build_extras()
     missing = [s for s in site["selected_work"] + site["featured"] if s not in P]
     if missing:
         raise SystemExit(f"Unknown project slugs in site.json: {missing}")

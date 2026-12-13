@@ -2,7 +2,7 @@
   "site_name": "Alek Parker Films",
   "logo_text": "ALEK PARKER",
   "base_url": "",
-  "staging": true,
+  "staging": false,
   "email": "alekparkerfilms@gmail.com",
   "instagram": "https://www.instagram.com/alekparker",
   "instagram_handle": "@alekparker",
@@ -155,5 +155,7 @@
         "body": "Complete post under one roof: edit, color, sound design and mix, delivered in every format you need."
       }
     ]
-  }
+  },
+  "site_url": "https://alekparkerfilms.com",
+  "form_netlify": true
 }

@@ -11,3 +11,11 @@ Static site. Content lives in `content/site.json` and `content/projects.json`.
 - Hero reel: set `hero_vimeo_id` (and optionally `hero_vimeo_id_vertical`) in `site.json`.
 - Going public: set `"staging": false` in `site.json` and rebuild (removes the
   preview banner and the no-index tags).
+
+## Hosting (live)
+
+- Hosted on Netlify, connected to this GitHub repo. Every push to `main` rebuilds
+  and publishes the site (`netlify.toml`: runs `python3 build.py`, publishes `dist/`).
+- Domain: alekparkerfilms.com (registered at Porkbun). alekparker.com should forward to it.
+- Contact form: Netlify Forms (form name `contact`); submissions are emailed from
+  Netlify (Site → Forms → Notifications). After sending, visitors land on `/thanks/`.
