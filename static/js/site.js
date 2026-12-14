@@ -90,3 +90,19 @@ document.querySelectorAll('.yt-facade').forEach(function (btn) {
     }
   });
 });
+
+// Contact form (Formspree): send without leaving the page, then show the thank-you page.
+document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = form.querySelector('button[type="submit"], .btn');
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('send failed'); window.location.href = '/thanks/'; })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+        var note = form.querySelector('.form__error') || form.appendChild(Object.assign(document.createElement('p'), { className: 'form__error' }));
+        note.textContent = 'Something went wrong sending your message. Please email alekparkerfilms@gmail.com instead.';
+      });
+  });
+});

@@ -14,8 +14,9 @@ Static site. Content lives in `content/site.json` and `content/projects.json`.
 
 ## Hosting (live)
 
-- Hosted on Netlify, connected to this GitHub repo. Every push to `main` rebuilds
-  and publishes the site (`netlify.toml`: runs `python3 build.py`, publishes `dist/`).
-- Domain: alekparkerfilms.com (registered at Porkbun). alekparker.com should forward to it.
-- Contact form: Netlify Forms (form name `contact`); submissions are emailed from
-  Netlify (Site → Forms → Notifications). After sending, visitors land on `/thanks/`.
+- Hosted on GitHub Pages. Every push to `main` runs `.github/workflows/pages.yml`,
+  which builds the site (`python3 build.py`) and publishes `dist/`.
+- Domain: alekparkerfilms.com (Porkbun DNS → GitHub Pages; `static/CNAME`).
+  alekparker.com should forward to it.
+- Contact form: Formspree. Put the form link in `form_endpoint` in `site.json`;
+  submissions are emailed to alekparkerfilms@gmail.com and visitors land on `/thanks/`.

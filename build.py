@@ -388,7 +388,9 @@ def build_about():
                      '<input type="hidden" name="form-name" value="contact">'
                      '<p hidden><label>Leave this empty<input name="company_website"></label></p>')
     elif site.get("form_endpoint"):
-        form_open = f'<form class="form" action="{e(site["form_endpoint"])}" method="POST">'
+        # Formspree: the form is sent in the background, then the visitor lands on /thanks/.
+        form_open = (f'<form class="form" action="{e(site["form_endpoint"])}" method="POST" data-ajax-form>'
+                     '<p hidden><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>')
     else:
         form_open = f'<form class="form" action="mailto:{e(site["email"])}" method="post" enctype="text/plain">'
     body = f"""<section class="wrap about-top">
