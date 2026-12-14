@@ -208,7 +208,7 @@ p{margin:0}
 
 
 /* Hero reel: a 16:9 background video fills the taller phone frame (cover) */
-.hero .frame--vertical>iframe{width:222.23%;left:-61.12%}
+.hero .frame--vertical>iframe{width:222.23%;max-width:none;left:-61.12%}
 
 /* Hero reel overlay: title and sound toggle */
 .hero__media{position:relative}
