@@ -6,10 +6,12 @@ Run:  python3 build.py   ->  writes the finished site to dist/
 To add new work: add an entry to content/projects.json (and its slug to
 "selected_work" in site.json if it should show on the homepage), then rebuild.
 """
-import html, json, shutil
+import hashlib, html, json, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# Changes whenever the stylesheet or script changes, so browsers never pair new pages with an old cached stylesheet.
+ASSET_V = hashlib.sha1((ROOT / "static/css/style.css").read_bytes() + (ROOT / "static/js/site.js").read_bytes()).hexdigest()[:10]
 OUT = ROOT / "dist"
 site = json.loads((ROOT / "content/site.json").read_text())
 projects = json.loads((ROOT / "content/projects.json").read_text())
@@ -107,7 +109,7 @@ def page(title, body, current="", description=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v={ASSET_V}">
 </head>
 <body>
 {banner}
@@ -123,7 +125,7 @@ def page(title, body, current="", description=""):
 <span>© 2026 {e(site['site_name'])}</span>
 <span>Documentary · Branded · Commercial</span>
 </footer>
-{vimeo_js}<script src="/js/site.js" defer></script>
+{vimeo_js}<script src="/js/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
