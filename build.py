@@ -163,8 +163,6 @@ def build_home():
                          '</button>')
     hero_wide = frame(label="Hero reel — 30–60 sec loop, muted", embed=True, extra_class="frame--wide",
                       vimeo=site.get("hero_vimeo_id", ""), background=True, title="Showreel")
-    hero_tall = frame(label="Hero reel — vertical crop", embed=True, extra_class="frame--vertical",
-                      vimeo=site.get("hero_vimeo_id_vertical") or site.get("hero_vimeo_id", ""), background=True, title="Showreel")
     steps = "".join(f'<li><span class="steps__n">{i:02d}</span><div><div class="steps__t">{e(s["title"])}</div>'
                     f'<div class="steps__b">{e(s["body"])}</div></div></li>' for i, s in enumerate(hw["steps"], 1))
     cards = "".join(f'<a class="card" href="/{c["slug"]}/"><span class="card__t">{e(c["title"])}</span>'
@@ -190,7 +188,7 @@ def build_home():
                          f'<a class="btn" style="margin-top:28px" href="/about/#contact">Check availability</a></div>'
                          f'<ul class="services split__b">{items}</ul></div></section>')
     body = f"""<section class="hero wrap">
-<div class="hero__media">{hero_wide}{hero_tall}{hero_overlay}</div>{hero_caption}
+<div class="hero__media">{hero_wide}{hero_overlay}</div>{hero_caption}
 <div class="hero__below"><p class="hero__desc">{e(site['description'])}</p>
 <div class="btn-row"><a class="btn btn--solid" href="#selected-work">View work</a><a class="btn" href="/about/#contact">Let’s connect</a></div></div>
 </section>
