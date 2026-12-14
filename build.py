@@ -427,6 +427,10 @@ def build_extras():
             '<h1 class="h1">This page has moved or no longer exists.</h1>'
             '<div class="btn-row" style="margin-top:32px"><a class="btn btn--solid" href="/work/">View work</a><a class="btn" href="/">Home</a></div></section>')
     write("404.html", page("Page not found", lost))
+    # Old category address, kept working after Fashion x Jewelry became Fashion x Luxury.
+    write("fashion-jewelry/index.html", '<!doctype html><meta charset="utf-8"><title>Fashion x Luxury</title>'
+          '<link rel="canonical" href="/fashion-luxury/"><meta http-equiv="refresh" content="0; url=/fashion-luxury/">'
+          '<a href="/fashion-luxury/">Fashion x Luxury</a>')
     base = site.get("site_url", "").rstrip("/")
     if base and not site.get("staging"):
         urls = ["/", "/about/", "/work/"] + [f"/{c['slug']}/" for c in site["categories"]] + [f"/work/{p['slug']}/" for p in projects]
