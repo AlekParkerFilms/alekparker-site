@@ -485,19 +485,23 @@
       {
         "title": "Save Khaki United, The Supima Cotton Story",
         "meta": "Brand film · Director / Director of Photography / Edit / Color",
-        "still": "save-khaki-supima.jpg"
+        "still": "save-khaki-supima.jpg",
+        "anchor": "film-1"
       },
       {
         "title": "Save Khaki United - Making of the Bull Dog Denim",
         "meta": "Brand film · Director / Director of Photography / Edit / Color / Sound",
-        "still": "save-khaki-bull-dog-denim.jpg"
+        "still": "save-khaki-bull-dog-denim.jpg",
+        "anchor": "film-2"
       },
       {
         "title": "Save Khaki United Fall Campaign",
         "meta": "Fashion campaign · Director / Director of Photography / Edit / Color",
-        "still": "save-khaki-fall.jpg"
+        "still": "save-khaki-fall.jpg",
+        "anchor": "film-3"
       }
-    ]
+    ],
+    "category_split": true
   },
   {
     "slug": "mikey-detemple-hurley",

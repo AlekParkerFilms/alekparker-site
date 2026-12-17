@@ -132,7 +132,8 @@ def page(title, body, current="", description=""):
 
 
 def tile(p, large=False):
-    return (f'<a class="tile" href="/work/{p["slug"]}/">{frame(p)}'
+    anchor = f'#{p["anchor"]}' if p.get("anchor") else ""
+    return (f'<a class="tile" href="/work/{p["slug"]}/{anchor}">{frame(p)}'
             f'<span class="tile__t">{e(p["title"])}</span><span class="tile__m">{e(p["meta"])}</span></a>')
 
 
@@ -209,7 +210,9 @@ def build_home():
 
 def build_category(c):
     films = [p for p in projects if c["slug"] in p.get("categories", [])]
-    grid = "".join(tile(p) for p in films)
+    # A project marked category_split shows one tile per film here too.
+    grid = "".join("".join(tile({**p, **wt}) for wt in p["work_tiles"]) if p.get("category_split") and p.get("work_tiles") else tile(p)
+                   for p in films)
     others = "".join(f'<a href="/{o["slug"]}/">{e(o["title"])} <span aria-hidden="true">→</span></a>'
                      for o in site["categories"] if o["slug"] != c["slug"])
     body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
@@ -233,13 +236,13 @@ def build_project(p):
     elif p.get("films"):
         # Several films for one client, stacked full width, each with its own title and note.
         cells = []
-        for f in p["films"]:
+        for n, f in enumerate(p["films"], 1):
             src = vimeo_src(f["vimeo"]) + "&amp;autoplay=1"
             media = (f'<div class="frame"><button class="yt-facade" type="button" data-src="{src}" aria-label="Play {e(f["title"])}">'
                      f'<img src="/assets/stills/{e(f["still"])}" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span></button></div>')
             sub = f'<div class="meta" style="margin-top:6px">{e(f["meta"])}</div>' if f.get("meta") else ""
             note = f'<p class="film__note">{e(f["note"])}</p>' if f.get("note") else ""
-            cells.append(f'<div class="film">{media}<div class="film__t">{e(f["title"])}</div>{sub}{note}</div>')
+            cells.append(f'<div class="film" id="film-{n}">{media}<div class="film__t">{e(f["title"])}</div>{sub}{note}</div>')
         player = '<div class="films">' + "".join(cells) + "</div>"
     elif p.get("vimeo_parts"):
         stills = p.get("still_parts") or []
