@@ -433,11 +433,14 @@ def build_extras():
             '<h1 class="h1">This page has moved or no longer exists.</h1>'
             '<div class="btn-row" style="margin-top:32px"><a class="btn btn--solid" href="/work/">View work</a><a class="btn" href="/">Home</a></div></section>')
     write("404.html", page("Page not found", lost))
-    # Old category addresses (Fashion x Jewelry / Fashion x Luxury) now live in Commercial x Branded.
-    for old in ("fashion-jewelry", "fashion-luxury"):
-        write(f"{old}/index.html", '<!doctype html><meta charset="utf-8"><title>Commercial x Branded</title>'
-              '<link rel="canonical" href="/commercial-branded/"><meta http-equiv="refresh" content="0; url=/commercial-branded/">'
-              '<a href="/commercial-branded/">Commercial x Branded</a>')
+    # Old category addresses keep working by sending visitors to the current category page.
+    moved = {"fashion-jewelry": "commercial-social", "fashion-luxury": "commercial-social",
+             "commercial-branded": "commercial-social", "documentary-series": "documentary-branded"}
+    titles = {c["slug"]: c["title"] for c in site["categories"]}
+    for old, new in moved.items():
+        write(f"{old}/index.html", f'<!doctype html><meta charset="utf-8"><title>{e(titles[new])}</title>'
+              f'<link rel="canonical" href="/{new}/"><meta http-equiv="refresh" content="0; url=/{new}/">'
+              f'<a href="/{new}/">{e(titles[new])}</a>')
     base = site.get("site_url", "").rstrip("/")
     if base and not site.get("staging"):
         urls = ["/", "/about/", "/work/"] + [f"/{c['slug']}/" for c in site["categories"]] + [f"/work/{p['slug']}/" for p in projects]
