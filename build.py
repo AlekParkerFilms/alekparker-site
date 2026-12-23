@@ -12,6 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 # Changes whenever the stylesheet or script changes, so browsers never pair new pages with an old cached stylesheet.
 ASSET_V = hashlib.sha1((ROOT / "static/css/style.css").read_bytes() + (ROOT / "static/js/site.js").read_bytes()).hexdigest()[:10]
+# Vimeo players may play, go full screen and open links in a new tab, but may never take over the whole page
+# (without this, Vimeo's security check can replace the site with its bare player page on phones).
+VIMEO_SANDBOX = "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms"
 OUT = ROOT / "dist"
 site = json.loads((ROOT / "content/site.json").read_text())
 projects = json.loads((ROOT / "content/projects.json").read_text())
@@ -76,7 +79,7 @@ def frame(p=None, label="", embed=False, extra_class="", vimeo=None, background=
     if embed and vimeo:
         allow = "autoplay; fullscreen; picture-in-picture"
         return (f'<div class="{cls}"><iframe src="{vimeo_src(vimeo, background)}" title="{e(title)}" '
-                f'allow="{allow}" allowfullscreen loading="lazy"></iframe></div>')
+                f'allow="{allow}" allowfullscreen sandbox="{VIMEO_SANDBOX}" loading="lazy"></iframe></div>')
     if p and p.get("still"):
         return f'<div class="{cls}"><img src="/assets/stills/{e(p["still"])}" alt="{e(title)}" loading="lazy"></div>'
     thumb = vimeo_thumb(vimeo) if vimeo else ""

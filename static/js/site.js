@@ -75,6 +75,7 @@ document.querySelectorAll('.yt-facade').forEach(function (btn) {
     f.src = btn.getAttribute('data-src') || ('https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0');
     f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    if (f.src.indexOf('player.vimeo.com') > -1) f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms');
     f.allowFullscreen = true;
     btn.replaceWith(f);
     if (window.Vimeo) document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
