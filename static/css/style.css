@@ -47,9 +47,10 @@ p{margin:0}
 .textlink:hover{color:#85623F}
 
 /* Header */
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);transition:box-shadow .2s}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 /* Thin line under the menu bar once the page has scrolled */
-.site-header.is-scrolled{box-shadow:0 0 0 100vmax var(--bg),0 1px 0 100vmax var(--line)}
+.site-header::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:1px;background:var(--field-line);opacity:0;transition:opacity .2s;pointer-events:none}
+.site-header.is-scrolled::after{opacity:1}
 .logo{font-weight:600;font-size:20px;letter-spacing:.08em;text-decoration:none}
 .nav{display:flex;gap:28px;font-size:13px;letter-spacing:.08em}
 .nav a{text-decoration:none;padding:12px 0}
