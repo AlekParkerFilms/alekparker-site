@@ -106,3 +106,14 @@ document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
       });
   });
 });
+
+// Menu bar stays at the top; show a thin line under it once the page has scrolled.
+(function () {
+  var h = document.querySelector('.site-header');
+  if (!h) return;
+  var set = function () { h.classList.toggle('is-scrolled', window.scrollY > 4); };
+  window.addEventListener('scroll', set, { passive: true });
+  document.addEventListener('fullscreenchange', set);
+  document.addEventListener('webkitfullscreenchange', set);
+  set();
+})();
