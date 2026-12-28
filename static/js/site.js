@@ -78,6 +78,7 @@ document.querySelectorAll('.yt-facade').forEach(function (btn) {
     if (f.src.indexOf('player.vimeo.com') > -1) f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms');
     f.allowFullscreen = true;
     btn.replaceWith(f);
+    if (f.src.indexOf('player.vimeo.com') > -1) resetOnEnd(f);
     if (window.Vimeo) document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
       if (v !== f && !v.closest('.hero__media')) new Vimeo.Player(v).pause().catch(function () {});
     });
@@ -118,3 +119,19 @@ document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
   document.addEventListener('webkitfullscreenchange', set);
   set();
 })();
+
+// When a video finishes, go back to its first frame with the play button,
+// instead of Vimeo's "More from Alek Parker" end screen.
+function resetOnEnd(frame) {
+  if (!window.Vimeo || !frame || frame.dataset.resetOnEnd) return;
+  frame.dataset.resetOnEnd = '1';
+  var p = new Vimeo.Player(frame);
+  p.on('ended', function () {
+    p.setCurrentTime(0).then(function () { return p.pause(); }).catch(function () {});
+  });
+}
+window.addEventListener('load', function () {
+  document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (f) {
+    if (!f.closest('.hero__media')) resetOnEnd(f);
+  });
+});
