@@ -16,20 +16,6 @@
   });
 })();
 
-// Only one video plays at a time: when a Vimeo player starts, pause the others.
-window.addEventListener('load', function () {
-  if (!window.Vimeo) return;
-  var frames = Array.prototype.slice.call(document.querySelectorAll('iframe[src*="player.vimeo.com"]'))
-    .filter(function (f) { return !f.closest('.hero__media'); });
-  if (frames.length < 2) return;
-  var players = frames.map(function (f) { return new Vimeo.Player(f); });
-  players.forEach(function (p) {
-    p.on('play', function () {
-      players.forEach(function (other) { if (other !== p) other.pause().catch(function () {}); });
-    });
-  });
-});
-
 // Lost Tapes episodes: clicking an episode loads it into the main player at the top of the page.
 (function () {
   var player = document.getElementById('main-player');
@@ -67,7 +53,38 @@ window.addEventListener('load', function () {
   });
 });
 
-// YouTube videos with a custom thumbnail: show the thumbnail, load the player only when clicked.
+// Vimeo players (not the homepage reel):
+// - only one plays at a time;
+// - when a video ends, the player goes back to how it looked when the page loaded
+//   (your custom thumbnail with its play button, or Vimeo's own cover image).
+var VIMEO_SANDBOX = 'allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms';
+function isVimeo(f) { return f && f.src && f.src.indexOf('player.vimeo.com') > -1; }
+function pauseOthers(except) {
+  if (!window.Vimeo) return;
+  document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
+    if (v !== except && !v.closest('.hero__media')) new Vimeo.Player(v).pause().catch(function () {});
+  });
+}
+function restore(frame) {
+  if (frame._facade) { frame.replaceWith(frame._facade); return; }
+  // A plain player: swap in a fresh copy so it shows its cover image again.
+  var fresh = frame.cloneNode(false);
+  fresh.removeAttribute('data-wired');
+  frame.replaceWith(fresh);
+  wire(fresh);
+}
+function wire(frame) {
+  if (!window.Vimeo || !isVimeo(frame) || frame.closest('.hero__media') || frame.dataset.wired) return;
+  frame.dataset.wired = '1';
+  var p = new Vimeo.Player(frame);
+  p.on('play', function () { pauseOthers(frame); });
+  p.on('ended', function () { restore(frame); });
+}
+window.addEventListener('load', function () {
+  document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(wire);
+});
+
+// Videos with a custom thumbnail: show the thumbnail, load the player only when clicked.
 document.querySelectorAll('.yt-facade').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var id = btn.getAttribute('data-yt');
@@ -75,21 +92,11 @@ document.querySelectorAll('.yt-facade').forEach(function (btn) {
     f.src = btn.getAttribute('data-src') || ('https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0');
     f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    if (f.src.indexOf('player.vimeo.com') > -1) f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox allow-forms');
     f.allowFullscreen = true;
+    if (isVimeo(f)) { f.setAttribute('sandbox', VIMEO_SANDBOX); f._facade = btn; }
     btn.replaceWith(f);
-    if (f.src.indexOf('player.vimeo.com') > -1) resetOnEnd(f);
-    if (window.Vimeo) document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
-      if (v !== f && !v.closest('.hero__media')) new Vimeo.Player(v).pause().catch(function () {});
-    });
-    if (window.Vimeo && f.src.indexOf('player.vimeo.com') > -1) {
-      // When this player starts again later, pause any other video on the page.
-      new Vimeo.Player(f).on('play', function () {
-        document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (v) {
-          if (v !== f && !v.closest('.hero__media')) new Vimeo.Player(v).pause().catch(function () {});
-        });
-      });
-    }
+    pauseOthers(f);
+    wire(f);
   });
 });
 
@@ -119,19 +126,3 @@ document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
   document.addEventListener('webkitfullscreenchange', set);
   set();
 })();
-
-// When a video finishes, go back to its first frame with the play button,
-// instead of Vimeo's "More from Alek Parker" end screen.
-function resetOnEnd(frame) {
-  if (!window.Vimeo || !frame || frame.dataset.resetOnEnd) return;
-  frame.dataset.resetOnEnd = '1';
-  var p = new Vimeo.Player(frame);
-  p.on('ended', function () {
-    p.setCurrentTime(0).then(function () { return p.pause(); }).catch(function () {});
-  });
-}
-window.addEventListener('load', function () {
-  document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(function (f) {
-    if (!f.closest('.hero__media')) resetOnEnd(f);
-  });
-});
