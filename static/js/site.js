@@ -78,7 +78,12 @@ function wire(frame) {
   frame.dataset.wired = '1';
   var p = new Vimeo.Player(frame);
   p.on('play', function () { pauseOthers(frame); });
-  p.on('ended', function () { restore(frame); });
+  var done = false;
+  var finish = function () { if (!done) { done = true; restore(frame); } };
+  p.on('ended', finish);
+  // Some videos never send "ended" (Vimeo's end-screen setting): also catch the last moment of playback.
+  p.on('timeupdate', function (d) { if (d && d.duration && d.seconds >= d.duration - 0.35) finish(); });
+  p.on('pause', function (d) { if (d && d.duration && d.seconds >= d.duration - 0.6) finish(); });
 }
 window.addEventListener('load', function () {
   document.querySelectorAll('iframe[src*="player.vimeo.com"]').forEach(wire);
