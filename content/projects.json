@@ -243,56 +243,6 @@
     "still": "mikey-detemple-aveir-dr.jpg"
   },
   {
-    "slug": "kiki-de-montparnasse",
-    "title": "KIKI DE MONTPARNASSE Directed By Ellen von Unwerth",
-    "meta": "Fashion campaigns · Director of Photography / Edit / Color",
-    "categories": [
-      "commercial-social"
-    ],
-    "summary": "Two campaign films for Kiki de Montparnasse, Holiday and Valentine's Day, directed by Ellen von Unwerth.",
-    "credits": [
-      [
-        "Client",
-        "Kiki de Montparnasse"
-      ],
-      [
-        "Director",
-        "Ellen von Unwerth"
-      ],
-      [
-        "Director of Photography, Editor, Color",
-        "Alek Parker"
-      ]
-    ],
-    "vimeo": "",
-    "still": "kiki-holiday-23.jpg",
-    "vimeo_parts": [
-      "945089158",
-      "945104269"
-    ],
-    "part_labels": [
-      "Holiday",
-      "Valentines Day"
-    ],
-    "still_parts": [
-      "kiki-holiday-23.jpg",
-      "kiki-valentines-24.jpg"
-    ],
-    "poster_players": true,
-    "work_tiles": [
-      {
-        "title": "KIKI DE MONTPARNASSE HOLIDAY Directed By Ellen von Unwerth",
-        "meta": "Fashion campaign · Director of Photography / Edit / Color",
-        "still": "kiki-holiday-23.jpg"
-      },
-      {
-        "title": "KIKI DE MONTPARNASSE Valentines Day Directed By Ellen von Unwerth",
-        "meta": "Fashion campaign · Director of Photography / Edit / Color",
-        "still": "kiki-valentines-24.jpg"
-      }
-    ]
-  },
-  {
     "slug": "vogue-turkey-nara-smith",
     "title": "Vogue Turkey editorial featuring Nara Smith",
     "meta": "Fashion editorial · Director of Photography / Edit / Color",
@@ -808,6 +758,56 @@
         "title": "MONDAY SWIMWEAR Italian Ice Launch Party at Sunset Tower",
         "vimeo": "624847582",
         "still": "monday-launch-party-v.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "kiki-de-montparnasse",
+    "title": "KIKI DE MONTPARNASSE Directed By Ellen von Unwerth",
+    "meta": "Fashion campaigns · Director of Photography / Edit / Color",
+    "categories": [
+      "commercial-social"
+    ],
+    "summary": "Two campaign films for Kiki de Montparnasse, Holiday and Valentine's Day, directed by Ellen von Unwerth.",
+    "credits": [
+      [
+        "Client",
+        "Kiki de Montparnasse"
+      ],
+      [
+        "Director",
+        "Ellen von Unwerth"
+      ],
+      [
+        "Director of Photography, Editor, Color",
+        "Alek Parker"
+      ]
+    ],
+    "vimeo": "",
+    "still": "kiki-holiday-23.jpg",
+    "vimeo_parts": [
+      "945089158",
+      "945104269"
+    ],
+    "part_labels": [
+      "Holiday",
+      "Valentines Day"
+    ],
+    "still_parts": [
+      "kiki-holiday-23.jpg",
+      "kiki-valentines-24.jpg"
+    ],
+    "poster_players": true,
+    "work_tiles": [
+      {
+        "title": "KIKI DE MONTPARNASSE HOLIDAY Directed By Ellen von Unwerth",
+        "meta": "Fashion campaign · Director of Photography / Edit / Color",
+        "still": "kiki-holiday-23.jpg"
+      },
+      {
+        "title": "KIKI DE MONTPARNASSE Valentines Day Directed By Ellen von Unwerth",
+        "meta": "Fashion campaign · Director of Photography / Edit / Color",
+        "still": "kiki-valentines-24.jpg"
       }
     ]
   },
