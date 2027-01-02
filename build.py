@@ -212,10 +212,23 @@ def build_home():
 
 
 def build_category(c):
-    films = [p for p in projects if c["slug"] in p.get("categories", [])]
-    # A project marked category_split shows one tile per film here too.
-    grid = "".join("".join(tile({**p, **wt}) for wt in p["work_tiles"]) if p.get("category_split") and p.get("work_tiles") else tile(p)
-                   for p in films)
+    if c.get("order"):
+        # A hand-set order: "slug" for a project, or "slug#film-N" for one film of a multi-film project.
+        tiles = []
+        for item in c["order"]:
+            slug, _, anchor = item.partition("#")
+            p = P[slug]
+            if anchor:
+                wt = next(w for w in p["work_tiles"] if w.get("anchor") == anchor)
+                tiles.append(tile({**p, **wt}))
+            else:
+                tiles.append(tile(p))
+        grid = "".join(tiles)
+    else:
+        films = [p for p in projects if c["slug"] in p.get("categories", [])]
+        # A project marked category_split shows one tile per film here too.
+        grid = "".join("".join(tile({**p, **wt}) for wt in p["work_tiles"]) if p.get("category_split") and p.get("work_tiles") else tile(p)
+                       for p in films)
     others = "".join(f'<a href="/{o["slug"]}/">{e(o["title"])} <span aria-hidden="true">→</span></a>'
                      for o in site["categories"] if o["slug"] != c["slug"])
     body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>
