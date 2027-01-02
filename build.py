@@ -415,7 +415,8 @@ def build_about():
                      '<p hidden><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>')
     else:
         form_open = f'<form class="form" action="mailto:{e(site["email"])}" method="post" enctype="text/plain">'
-    body = f"""<section class="wrap about-top">
+    body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a></section>
+<section class="wrap about-top">
 <div class="about-top__img">{portrait}</div>
 <div class="about-top__text"><p class="eyebrow">About</p><h1 class="h1">{e(a['headline'])}</h1><div class="prose">{paras}</div></div>
 </section>
