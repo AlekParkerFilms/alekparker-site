@@ -227,8 +227,11 @@ def build_category(c):
     else:
         films = [p for p in projects if c["slug"] in p.get("categories", [])]
         # A project marked category_split shows one tile per film here too.
-        grid = "".join("".join(tile({**p, **wt}) for wt in p["work_tiles"]) if p.get("category_split") and p.get("work_tiles") else tile(p)
-                       for p in films)
+        # category_films can limit which of its films a split project shows on a given category page.
+        def split_tiles(p):
+            keep = p.get("category_films", {}).get(c["slug"])
+            return "".join(tile({**p, **wt}) for wt in p["work_tiles"] if not keep or wt.get("anchor") in keep)
+        grid = "".join(split_tiles(p) if p.get("category_split") and p.get("work_tiles") else tile(p) for p in films)
     others = "".join(f'<a href="/{o["slug"]}/">{e(o["title"])} <span aria-hidden="true">→</span></a>'
                      for o in site["categories"] if o["slug"] != c["slug"])
     body = f"""<section class="wrap page-head"><a class="back" href="/">← Home</a>

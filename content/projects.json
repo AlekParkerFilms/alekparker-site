@@ -196,7 +196,7 @@
     "title": "The Man Who Created Mushroom Coffee | Four Sigmatic",
     "meta": "Branded documentary · Director / Director of Photography / Edit / Color / Sound",
     "categories": [
-      "commercial-social"
+      "documentary-branded"
     ],
     "vimeo": "316501420",
     "still": "four-sigmatic.jpg",
@@ -226,7 +226,7 @@
     "title": "Mikey DeTemple and his Abbott Aveir DR Dual Chamber Leadless Pacemaker",
     "meta": "Short documentary · Director of Photography / Color",
     "categories": [
-      "commercial-social"
+      "documentary-branded"
     ],
     "summary": "Mikey DeTemple x Aveir DR is a short documentary about Mikey's journey through many failed pacemakers which led him to the new Aveir DR Dual Chamber Leadless Pacemaker System and how it has changed his life.",
     "credits": [
@@ -330,7 +330,7 @@
     "title": "Condé Nast Traveler for Sandals Resort - For The Love Of Travel",
     "meta": "Branded films · Director of Photography",
     "categories": [
-      "commercial-social"
+      "documentary-branded"
     ],
     "summary": "For the Love of Travel, a pair of branded films produced by Condé Nast Traveler and Sandals Resorts.",
     "credits": [
@@ -439,7 +439,8 @@
     "title": "Save Khaki United",
     "meta": "Brand films & campaign · Director / Director of Photography / Edit / Color",
     "categories": [
-      "commercial-social"
+      "commercial-social",
+      "documentary-branded"
     ],
     "summary": "Three films for Save Khaki United: the story of their Supima cotton, the making of the Bull Dog Denim for their 20th anniversary, and their fall campaign.",
     "credits": [
@@ -501,7 +502,13 @@
         "anchor": "film-3"
       }
     ],
-    "category_split": true
+    "category_split": true,
+    "category_films": {
+      "commercial-social": [
+        "film-2",
+        "film-3"
+      ]
+    }
   },
   {
     "slug": "mikey-detemple-hurley",
