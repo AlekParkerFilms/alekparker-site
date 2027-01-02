@@ -54,7 +54,29 @@
       "slug": "commercial-social",
       "title": "Commercial x Social",
       "card": "Campaign films, launch videos and branded stories with a real, unforced look.",
-      "intro": "Campaign films, launch videos and branded documentaries. Founder, athlete and product stories told with elevated, cinematic images that still feel real, with the brand woven into the story instead of bolted onto the end of it."
+      "intro": "Campaign films, launch videos and branded documentaries. Founder, athlete and product stories told with elevated, cinematic images that still feel real, with the brand woven into the story instead of bolted onto the end of it.",
+      "order": [
+        "jlab-jbuds-mini",
+        "outerknown-better-choice",
+        "manduka-fw24",
+        "mikey-detemple-hurley",
+        "save-khaki-united#film-2",
+        "save-khaki-united#film-3",
+        "purist-kelly-slater",
+        "outerknown",
+        "jimmy-choo",
+        "jolie-erewhon",
+        "jacquie-aiche",
+        "awe-inspired-marsha-p-johnson",
+        "vogue-turkey-nara-smith",
+        "mr-leight",
+        "audry-rose",
+        "kiki-de-montparnasse",
+        "monday-swimwear",
+        "genhz",
+        "awe-inspired-aura",
+        "awe-inspired-embrace"
+      ]
     }
   ],
   "featured": [
